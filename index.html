@@ -2904,7 +2904,7 @@ function monById(id){ return MONS.find(function(m){return m.id===id}) }
 /* ================= 档案（持久化） ================= */
 const PK="pkmn_profile_v3", PKB="pkmn_profile_v3_bak", UNLOCK=50;
 const BAK_TAG="2026-11-30-r5";
-const VER="v8.1", VERDATE="2026-12-01", VERNOTE="无尽试炼 Roguelike：连续关卡 + 每3层三选一刻印 + 死亡重开";
+const VER="v8.2", VERDATE="2026-12-01", VERNOTE="存档合并：两份存档取优合并，熟练度/金币/图鉴/成就/徽章不丢";
 var BAK_JSON="{\"mastery\":{\"1\":52,\"2\":53,\"3\":64,\"4\":55,\"5\":56,\"6\":57,\"7\":60,\"8\":61,\"9\":66,\"21\":51,\"25\":55,\"26\":59,\"93\":51,\"103\":51,\"131\":58,\"133\":51,\"134\":52,\"135\":53,\"136\":54,\"143\":57,\"144\":59,\"145\":51,\"146\":52,\"147\":61,\"148\":66,\"149\":56,\"150\":57,\"151\":63,\"152\":61,\"153\":51,\"155\":51,\"172\":65,\"188\":51,\"191\":51,\"196\":55,\"197\":56,\"198\":51,\"201\":51,\"207\":51,\"215\":51,\"240\":51,\"243\":53,\"244\":54,\"245\":55,\"248\":51,\"249\":66,\"250\":57,\"251\":58,\"265\":51,\"276\":51,\"316\":51,\"329\":51,\"347\":51,\"357\":51,\"360\":51,\"365\":51,\"368\":51,\"373\":54,\"374\":51,\"376\":55,\"382\":64,\"383\":51,\"384\":52,\"392\":55,\"398\":56,\"409\":51,\"445\":52,\"448\":56,\"461\":57,\"468\":54,\"469\":51,\"483\":53,\"484\":54,\"486\":51,\"487\":201,\"493\":55,\"503\":51,\"530\":58,\"552\":51,\"566\":51,\"585\":51,\"589\":51,\"591\":51,\"599\":51,\"601\":51,\"604\":51,\"612\":79,\"620\":51,\"622\":51,\"635\":53,\"637\":51,\"640\":51,\"643\":161,\"644\":57,\"646\":58,\"658\":52,\"678\":51,\"679\":51,\"700\":53,\"713\":51,\"716\":59,\"717\":51,\"718\":52,\"788\":51,\"791\":53,\"792\":54,\"800\":55,\"817\":51,\"829\":51,\"840\":51,\"845\":51,\"849\":51,\"863\":51,\"864\":51,\"888\":10,\"890\":56,\"898\":51,\"924\":51,\"936\":51,\"948\":51,\"979\":60,\"980\":51,\"1021\":51},\"seen\":{\"1\":{\"n\":5,\"w\":2},\"2\":{\"n\":6,\"w\":3},\"3\":{\"n\":8,\"w\":5},\"4\":{\"n\":8,\"w\":1},\"5\":{\"n\":9,\"w\":2},\"6\":{\"n\":4,\"w\":3},\"7\":{\"n\":7,\"w\":5},\"8\":{\"n\":1,\"w\":1},\"9\":{\"n\":2,\"w\":1},\"25\":{\"n\":5,\"w\":4},\"26\":{\"n\":6,\"w\":1},\"131\":{\"n\":8,\"w\":1},\"133\":{\"n\":7,\"w\":2},\"134\":{\"n\":8,\"w\":3},\"135\":{\"n\":9,\"w\":4},\"136\":{\"n\":4,\"w\":1},\"143\":{\"n\":7,\"w\":4},\"144\":{\"n\":9,\"w\":4},\"145\":{\"n\":4,\"w\":1},\"146\":{\"n\":5,\"w\":2},\"147\":{\"n\":1,\"w\":1},\"148\":{\"n\":3,\"w\":2},\"149\":{\"n\":10,\"w\":2},\"150\":{\"n\":7,\"w\":2},\"151\":{\"n\":9,\"w\":3},\"152\":{\"n\":6,\"w\":4},\"155\":{\"n\":5,\"w\":3},\"172\":{\"n\":7,\"w\":6},\"196\":{\"n\":5,\"w\":2},\"197\":{\"n\":6,\"w\":3},\"243\":{\"n\":6,\"w\":3},\"244\":{\"n\":7,\"w\":4},\"245\":{\"n\":8,\"w\":1},\"248\":{\"n\":4,\"w\":3},\"249\":{\"n\":10,\"w\":3},\"250\":{\"n\":4,\"w\":3},\"251\":{\"n\":5,\"w\":4},\"373\":{\"n\":7,\"w\":2},\"376\":{\"n\":8,\"w\":3},\"382\":{\"n\":7,\"w\":1},\"383\":{\"n\":7,\"w\":2},\"384\":{\"n\":8,\"w\":3},\"392\":{\"n\":5,\"w\":4},\"398\":{\"n\":6,\"w\":1},\"445\":{\"n\":5,\"w\":4},\"448\":{\"n\":9,\"w\":4},\"461\":{\"n\":4,\"w\":1},\"468\":{\"n\":4,\"w\":3},\"483\":{\"n\":9,\"w\":4},\"484\":{\"n\":4,\"w\":1},\"487\":{\"n\":21,\"w\":14},\"493\":{\"n\":5,\"w\":2},\"530\":{\"n\":5,\"w\":2},\"612\":{\"n\":8,\"w\":5},\"635\":{\"n\":6,\"w\":1},\"637\":{\"n\":7,\"w\":4},\"643\":{\"n\":18,\"w\":12},\"644\":{\"n\":7,\"w\":4},\"646\":{\"n\":8,\"w\":1},\"658\":{\"n\":8,\"w\":1},\"700\":{\"n\":9,\"w\":2},\"716\":{\"n\":9,\"w\":2},\"717\":{\"n\":4,\"w\":3},\"718\":{\"n\":5,\"w\":4},\"791\":{\"n\":6,\"w\":1},\"792\":{\"n\":7,\"w\":2},\"800\":{\"n\":8,\"w\":3},\"888\":{\"n\":1,\"w\":1},\"890\":{\"n\":9,\"w\":4},\"979\":{\"n\":6,\"w\":6}},\"coins\":1544,\"ach\":[\"first\",\"ten\",\"seen50\",\"coin\",\"gacha\",\"dragon\",\"legend\",\"mine10\",\"bigHit\",\"perfect\",\"solo\",\"bond1\",\"combo4\",\"weather\",\"mast80\",\"map1\",\"daily\",\"bond4\",\"evo1\",\"evo3\",\"bond8\",\"bond12\",\"trialup\",\"boss\"],\"evo\":{\"7\":8,\"8\":9,\"147\":148,\"148\":149,\"152\":153,\"172\":25},\"streak\":2,\"best\":3,\"daily\":\"2026-11-29\",\"shop\":[],\"games\":208,\"charm\":35,\"trials\":66,\"pity\":2,\"trialUse\":{\"7\":2,\"8\":1,\"147\":1,\"148\":1,\"152\":6,\"155\":5,\"172\":2,\"urb_id\":\"979\"},\"gachaTotal\":122,\"trialUp\":2,\"map\":{\"r\":5,\"n\":0,\"stars\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1}}}"
 let RECOVERED=false, SAVED_AT=0;
 function bakProfile(){ try{ return JSON.parse(BAK_JSON); }catch(e){ return null; } }
@@ -5107,6 +5107,107 @@ function scanRestore(){
   closeSave();
 }
 function closeSave(){ const el=document.getElementById("saveov"); if(el&&el.parentNode) el.parentNode.removeChild(el); }
+
+/* ================= 存档合并 ================= */
+function mergeVal(a,b){
+  if(a===undefined||a===null) return b;
+  if(b===undefined||b===null) return a;
+  if(typeof a==="number"&&typeof b==="number") return Math.max(a,b);
+  if(typeof a==="boolean"||typeof b==="boolean") return !!(a||b);
+  if(typeof a==="string"&&typeof b==="string") return a>b?a:b;
+  if(Array.isArray(a)&&Array.isArray(b)){
+    const s=[]; a.concat(b).forEach(function(x){ if(s.indexOf(x)<0) s.push(x); }); return s;
+  }
+  if(typeof a==="object"&&typeof b==="object"){
+    const o={}; const ks={};
+    Object.keys(a).forEach(function(k){ks[k]=1}); Object.keys(b).forEach(function(k){ks[k]=1});
+    Object.keys(ks).forEach(function(k){ o[k]=mergeVal(a[k],b[k]); });
+    return o;
+  }
+  return a;
+}
+function mergeProfile(base,inc){
+  const m=mergeVal(base,inc);
+  // 图鉴 seen 特殊：n / w 取大已在 mergeVal 递归完成
+  // 神兽数量按实际解锁数重算
+  if(m.legend) m.legend.n=Object.keys(m.legend.got||{}).length;
+  // 地图：若一边地区更靠后，取那边的行数
+  if(base.map&&inc.map){
+    const br=base.map.r||0, ir=inc.map.r||0;
+    if(br>ir) m.map.n=base.map.n||0;
+    else if(ir>br) m.map.n=inc.map.n||0;
+  }
+  // 每日任务：只保留日期更新的那一份
+  const bd=(base.dtask&&base.dtask.date)||"", idd=(inc.dtask&&inc.dtask.date)||"";
+  m.dtask = (idd>bd?(inc.dtask||base.dtask):(base.dtask||inc.dtask));
+  // 试炼最高层
+  m.rlBest=Math.max(base.rlBest||0,inc.rlBest||0);
+  m._tag=(inc._tag&&inc._tag>((base._tag)||"")?inc._tag:base._tag);
+  return m;
+}
+function mergeRows(a,b,m){
+  const R=[];
+  const n=function(x){return Object.keys((x.mastery)||{}).filter(function(k){return (x.mastery[k]||0)>UNLOCK}).length;};
+  const seenN=function(x){return Object.keys(x.seen||{}).length;};
+  R.push(["我的精灵",n(a),n(b),n(m)]);
+  R.push(["图鉴点亮",seenN(a),seenN(b),seenN(m)]);
+  R.push(["金币",a.coins||0,b.coins||0,m.coins||0]);
+  R.push(["成就",(a.ach||[]).length,(b.ach||[]).length,(m.ach||[]).length]);
+  R.push(["羁绊进化",Object.keys(a.evo||{}).length,Object.keys(b.evo||{}).length,Object.keys(m.evo||{}).length]);
+  R.push(["体验卡",a.trials||0,b.trials||0,m.trials||0]);
+  R.push(["徽章",Object.keys((a.map||{}).stars||{}).length,Object.keys((b.map||{}).stars||{}).length,Object.keys((m.map||{}).stars||{}).length]);
+  R.push(["扭蛋次数",a.gachaTotal||0,b.gachaTotal||0,m.gachaTotal||0]);
+  R.push(["对战局数",a.games||0,b.games||0,m.games||0]);
+  R.push(["试炼最高层",a.rlBest||0,b.rlBest||0,m.rlBest||0]);
+  return R;
+}
+function openMerge(){
+  let ov=document.getElementById("mergeov");
+  if(ov&&ov.parentNode) ov.parentNode.removeChild(ov);
+  ov=document.createElement("div"); ov.className="overlay"; ov.id="mergeov";
+  let h='<div class="panel" style="text-align:left;max-width:350px">';
+  h+='<h3 style="text-align:left;margin:0 0 6px">🧬 合并两份存档</h3>';
+  h+='<div style="font-size:11.5px;color:#9fb6d8;line-height:1.7;margin-bottom:10px">把另一份存档码贴进来，会和你当前的存档取优合并：熟练度、金币、图鉴、成就、徽章、进化都取两边更高的值，不会互相覆盖丢东西。</div>';
+  h+='<textarea id="mergecode" placeholder="粘贴另一份存档码…" style="width:100%;height:80px;font-size:11px;background:#0d1528;color:#e9efff;border:1px solid #2b3a68;border-radius:10px;padding:8px"></textarea>';
+  h+='<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:11px;font-size:13px" onclick="mergePreview()">预览合并结果</button>';
+  h+='<button class="btn ghost" style="flex:1;padding:11px;font-size:13px" onclick="closeMerge()">取消</button></div>';
+  h+='<div id="mergeout" style="margin-top:10px"></div>';
+  h+='</div>';
+  ov.innerHTML=h;
+  document.body.appendChild(ov);
+}
+function closeMerge(){ const el=document.getElementById("mergeov"); if(el&&el.parentNode) el.parentNode.removeChild(el); }
+let MERGED=null;
+function mergePreview(){
+  const t=document.getElementById("mergecode"); const out=document.getElementById("mergeout");
+  if(!t||!out) return;
+  let d=null;
+  try{ d=decSave(t.value); }catch(e){ out.innerHTML='<div style="color:#ff8b8b;font-size:12.5px">存档码解析失败，请整段复制（不要带多余字符）</div>'; return; }
+  if(!profValid(d)){ out.innerHTML='<div style="color:#ff8b8b;font-size:12.5px">这不是有效的存档码</div>'; return; }
+  const m=mergeProfile(P,d);
+  MERGED=m;
+  const rows=mergeRows(P,d,m);
+  let hh='<div style="font-size:11px;color:#7d8cb5;margin-bottom:4px">项目 · 当前 / 粘贴 / 合并后</div>';
+  hh+='<div style="border:1px solid #26325c;border-radius:10px;overflow:hidden">';
+  rows.forEach(function(r,i){
+    const up=r[3]>r[1];
+    hh+='<div style="display:flex;justify-content:space-between;gap:6px;padding:7px 9px;font-size:12px;background:'+(i%2?'#0f1830':'#111c38')+'">'+
+        '<span style="color:#9fb6d8">'+r[0]+'</span>'+
+        '<span style="color:#8b9cc5">'+r[1]+' → '+r[2]+'</span>'+
+        '<b style="color:'+(up?'#a0e57b':'#ffd54f')+'">'+r[3]+(up?' ↑':'')+'</b></div>';
+  });
+  hh+='</div>';
+  hh+='<button class="btn" style="width:100%;padding:12px;font-size:13.5px;margin-top:10px;background:linear-gradient(135deg,#a0e57b,#5ee7df);color:#06231a" onclick="mergeConfirm()">确认合并</button>';
+  out.innerHTML=hh;
+}
+function mergeConfirm(){
+  if(!MERGED){ toast("先点「预览合并结果」"); return; }
+  try{ localStorage.setItem(PK,JSON.stringify(MERGED)); }catch(e){}
+  P=loadProfile(); saveP(); render();
+  closeMerge(); closeSave();
+  toast("合并完成："+saveSummary(P));
+  sfx("win");
+}
 function openSave(){
   const ov=document.createElement("div");
   ov.className="overlay"; ov.id="saveov";
@@ -5127,7 +5228,11 @@ function openSave(){
   h+='<textarea id="impcode" placeholder="把存档码粘贴到这里…" style="width:100%;height:66px;font-size:11px;background:#0d1528;color:#e9efff;border:1px solid #2b3a68;border-radius:10px;padding:8px"></textarea>';
   h+='<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;padding:11px;font-size:13px;background:linear-gradient(135deg,#5ee7df,#7b5cff)" onclick="importSave()">导入存档</button>';
   h+='<button class="btn ghost" style="flex:1;padding:11px;font-size:13px" onclick="scanRestore()">扫描本机找回</button></div>';
-  h+='<button class="btn ghost" style="width:100%;padding:11px;font-size:13px;margin-top:10px" onclick="closeSave()">关闭</button>';
+  h+='<div style="height:1px;background:#26325c;margin:14px 0"></div>';
+  h+='<div style="font-size:12px;color:#a0e57b;margin-bottom:5px">③ 两份存档合并取优</div>';
+  h+='<div style="font-size:11px;color:#7d8cb5;margin-bottom:8px;line-height:1.6">换过链接或设备时可能有两份存档，合并后熟练度/金币/图鉴/成就取两边更高值，不丢数据。</div>';
+  h+='<button class="btn ghost" style="width:100%;padding:11px;font-size:13px;margin-bottom:10px" onclick="openMerge()">🧬 合并另一份存档</button>';
+  h+='<button class="btn ghost" style="width:100%;padding:11px;font-size:13px" onclick="closeSave()">关闭</button>';
   h+='</div>';
   ov.innerHTML=h;
   document.body.appendChild(ov);
