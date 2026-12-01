@@ -3488,12 +3488,12 @@ function statMod(m){return stageMul(m.st.atk)}
 function defTaken(m){return 1/stageMul(m.st.def)}
 /* ================= 携带道具（每只精灵常驻 1 件） ================= */
 const HELD={
- left:{n:"剩饭",ic:"🍚",d:"每回合结束回复 6% 体力",price:60},
- sash:{n:"气势披带",ic:"🎽",d:"满血时被一击秒杀会剩 1 点体力",price:70},
- band:{n:"讲究头带",ic:"🎗️",d:"攻击永久 +15%",price:80},
- claw:{n:"先制之爪",ic:"🪝",d:"速度永久 +20%",price:60},
-  lens:{n:"专家眼镜",ic:"🔍",d:"伤害永久 +12%",price:90},
- glass:{n:"力量镜片",ic:"💎",d:"血量永久 +10%",price:70}
+ left:{n:"剩饭",short:"剩饭",ic:"🍚",d:"每回合结束回复 6% 体力",price:60},
+ sash:{n:"气势披带",short:"披带",ic:"🎽",d:"满血时被一击秒杀会剩 1 点体力",price:70},
+ band:{n:"讲究头带",short:"头带",ic:"🎗️",d:"攻击永久 +15%",price:80},
+ claw:{n:"先制之爪",short:"爪",ic:"🪝",d:"速度永久 +20%",price:60},
+  lens:{n:"专家眼镜",short:"眼镜",ic:"🔍",d:"伤害永久 +12%",price:90},
+ glass:{n:"力量镜片",short:"镜片",ic:"💎",d:"血量永久 +10%",price:70}
 };
 const HELD_KEYS=Object.keys(HELD);
 function heldOf(id){return (P.held&&P.held[id])||null;}
@@ -4399,7 +4399,7 @@ function battleHTML(){
     h+='<div class="go"><span class="rdy">READY</span><span class="gogo">GO!</span></div>';
     h+='</div>';
   }
-  h+='<div class="bar"><span class="chip">第 '+S.turn+' 回合</span><span class="chip dim">'+S.modeLabel+(S.floor?' 第'+S.floor+'层':'')+'</span>';
+  h+='<div class="bar"><span class="chip">第 '+S.turn+' 回合</span><span class="chip dim">'+(S.modeLabel||"对战")+(S.floor?' 第'+S.floor+'层':'')+'</span>';
   if(S.weather) h+='<span class="chip" style="color:'+WEATHER[S.weather.k].color+';border-color:'+WEATHER[S.weather.k].color+'55">'+WEATHER[S.weather.k].ic+S.weather.k+' '+S.weather.left+'</span>';
   if(S.bondN) h+='<span class="chip" style="color:#5ee7df;border-color:#2c5d5a">🔗羁绊 '+S.bondN+'</span>';
   h+='<button class="mini" onclick="toggleSFX()">'+(SFX?"🔊":"🔇")+'</button><button class="mini nm" onclick="quitGame()">重开</button></div>';
@@ -4420,7 +4420,7 @@ function battleHTML(){
     h+='<div class="phead"><span class="who" style="color:'+PCOLOR[p.id%5]+'">'+esc(p.name)+'</span>'+(p.boss?'<em class="boss">BOSS</em>':(p.ai?'<em>AI</em>':''))+'<span class="teamdots">'+p.team.map(function(t){return '<i class="'+(t.hp>0?"on":"")+'"></i>'}).join("")+'</span></div>';
     h+='<div class="pbody"><div class="pinfo">';
     h+='<div class="mname">'+(m.shiny?'<span class="shinyic">✨</span>':'')+(m.mega?'<span class="megaic">⚡</span>':'')+m.name+'<span class="lv">'+(p.activeIdx+1)+'/'+p.team.length+'</span></div>';
-    h+='<div class="pline">'+m.ty.map(chip).join("")+statusHTML(m)+(m.nature?'<span class="nattag">'+m.nature+'</span>':'')+stageTags(m)+(m.held?'<span class="heldtag">'+HELD[m.held].ic+'</span>':'')+'</div>';
+    h+='<div class="pline">'+m.ty.map(chip).join("")+statusHTML(m)+(m.nature?'<span class="nattag">'+m.nature+'</span>':'')+stageTags(m)+(m.held?'<span class="heldtag">'+HELD[m.held].ic+(HELD[m.held].short||HELD[m.held].n)+'</span>':'')+'</div>';
     h+='<div class="hp"><i style="width:'+(pct*100).toFixed(1)+'%;background:'+hpColor(pct)+'"></i></div>';
     h+='<div class="hptxt">'+m.hp+' / '+m.max+'</div>';
     h+='</div><div class="pspr">';
