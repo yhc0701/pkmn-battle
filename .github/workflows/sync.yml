@@ -4,16 +4,12 @@ on:
     branches: [main]
   workflow_dispatch:
 jobs:
-  build-deploy:
+  sync:
     if: "!contains(github.event.head_commit.message, '[skip-sync]')"
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.dep.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Download latest build
@@ -29,16 +25,10 @@ jobs:
             git commit -m "sync build $(date -u +%Y-%m-%d_%H:%M) [skip-sync]"
             git push
           fi
-      - name: Prepare site
+      - name: Ensure Pages enabled (branch main / root)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p public
-          cp index.html public/index.html
-          ls -lh public
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-      - id: dep
-        uses: actions/deploy-pages@v4
+          echo '{"build_type":"legacy","source":{"branch":"main","path":"/"}}' | gh api --method POST "/repos/${GITHUB_REPOSITORY}/pages" --input - || true
+          gh api "/repos/${GITHUB_REPOSITORY}/pages" || true
