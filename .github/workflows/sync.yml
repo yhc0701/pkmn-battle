@@ -1,0 +1,26 @@
+name: sync-game
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[skip-sync]')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download latest build
+        run: |
+          curl -fL "https://aka.doubaocdn.com/s/l8rHS0bgFd" -o index.html
+          ls -lh index.html
+          head -c 200 index.html | head -3
+      - name: Commit
+        run: |
+          git add index.html
+          git diff --cached --quiet && echo "no change" && exit 0
+          git config user.name "sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git commit -m "sync build $(date -u +%Y-%m-%d_%H:%M) [skip-sync]"
+          git push
