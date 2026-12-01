@@ -1,4 +1,5 @@
 name: sync-game
+# v8.0 final build source
 on:
   push:
     branches: [main]
@@ -13,8 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download latest build
         run: |
-          curl -fL "https://aka.doubaocdn.com/s/AEXJVJeiz0" -o index.html
+          mkdir -p _dl
+          cd _dl
+          curl -fL -A "Mozilla/5.0" "https://aka.doubaocdn.com/s/AEXJVJeiz0" -o index.html
           ls -lh index.html
+          cd ..
+          mv _dl/index.html index.html
       - name: Commit to repo
         run: |
           git add index.html
