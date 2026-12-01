@@ -737,6 +737,12 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;margin-bottom:6px;
  border:1px solid #2a3a66;border-radius:11px;background:#101a33;font-size:12.5px;color:#c2d0f0;cursor:pointer}
 .hrow.on{border-color:#5b86e0;background:linear-gradient(160deg,#2b4c92,#1e3a75);color:#fff}
+.rlbuffs{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.rlbuff{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-radius:12px;border:1px solid #34478a;
+  background:linear-gradient(160deg,#1d3160,#13214a);color:#fff;cursor:pointer;text-align:left;transition:transform .12s,border-color .12s}
+.rlbuff b{font-size:14px;font-weight:800}
+.rlbuff i{font-style:normal;font-size:12px;color:#9fb6d8}
+.rlbuff:hover{border-color:#ffd54f;transform:translateY(-1px)}
 .hrow i{font-style:normal;font-size:11px;color:#8fa3cf}
 .sttag{font-size:9.5px;font-weight:800;border-radius:7px;padding:1px 5px;margin-left:3px}
 .sttag.up{background:#1c3a26;color:#7ff0a8;border:1px solid #2f6b43}
@@ -2898,7 +2904,7 @@ function monById(id){ return MONS.find(function(m){return m.id===id}) }
 /* ================= 档案（持久化） ================= */
 const PK="pkmn_profile_v3", PKB="pkmn_profile_v3_bak", UNLOCK=50;
 const BAK_TAG="2026-11-30-r5";
-const VER="v8.0", VERDATE="2026-12-01", VERNOTE="能力等级（攻防速升降）+ 6 种携带道具，战术深度补齐";
+const VER="v8.1", VERDATE="2026-12-01", VERNOTE="无尽试炼 Roguelike：连续关卡 + 每3层三选一刻印 + 死亡重开";
 var BAK_JSON="{\"mastery\":{\"1\":52,\"2\":53,\"3\":64,\"4\":55,\"5\":56,\"6\":57,\"7\":60,\"8\":61,\"9\":66,\"21\":51,\"25\":55,\"26\":59,\"93\":51,\"103\":51,\"131\":58,\"133\":51,\"134\":52,\"135\":53,\"136\":54,\"143\":57,\"144\":59,\"145\":51,\"146\":52,\"147\":61,\"148\":66,\"149\":56,\"150\":57,\"151\":63,\"152\":61,\"153\":51,\"155\":51,\"172\":65,\"188\":51,\"191\":51,\"196\":55,\"197\":56,\"198\":51,\"201\":51,\"207\":51,\"215\":51,\"240\":51,\"243\":53,\"244\":54,\"245\":55,\"248\":51,\"249\":66,\"250\":57,\"251\":58,\"265\":51,\"276\":51,\"316\":51,\"329\":51,\"347\":51,\"357\":51,\"360\":51,\"365\":51,\"368\":51,\"373\":54,\"374\":51,\"376\":55,\"382\":64,\"383\":51,\"384\":52,\"392\":55,\"398\":56,\"409\":51,\"445\":52,\"448\":56,\"461\":57,\"468\":54,\"469\":51,\"483\":53,\"484\":54,\"486\":51,\"487\":201,\"493\":55,\"503\":51,\"530\":58,\"552\":51,\"566\":51,\"585\":51,\"589\":51,\"591\":51,\"599\":51,\"601\":51,\"604\":51,\"612\":79,\"620\":51,\"622\":51,\"635\":53,\"637\":51,\"640\":51,\"643\":161,\"644\":57,\"646\":58,\"658\":52,\"678\":51,\"679\":51,\"700\":53,\"713\":51,\"716\":59,\"717\":51,\"718\":52,\"788\":51,\"791\":53,\"792\":54,\"800\":55,\"817\":51,\"829\":51,\"840\":51,\"845\":51,\"849\":51,\"863\":51,\"864\":51,\"888\":10,\"890\":56,\"898\":51,\"924\":51,\"936\":51,\"948\":51,\"979\":60,\"980\":51,\"1021\":51},\"seen\":{\"1\":{\"n\":5,\"w\":2},\"2\":{\"n\":6,\"w\":3},\"3\":{\"n\":8,\"w\":5},\"4\":{\"n\":8,\"w\":1},\"5\":{\"n\":9,\"w\":2},\"6\":{\"n\":4,\"w\":3},\"7\":{\"n\":7,\"w\":5},\"8\":{\"n\":1,\"w\":1},\"9\":{\"n\":2,\"w\":1},\"25\":{\"n\":5,\"w\":4},\"26\":{\"n\":6,\"w\":1},\"131\":{\"n\":8,\"w\":1},\"133\":{\"n\":7,\"w\":2},\"134\":{\"n\":8,\"w\":3},\"135\":{\"n\":9,\"w\":4},\"136\":{\"n\":4,\"w\":1},\"143\":{\"n\":7,\"w\":4},\"144\":{\"n\":9,\"w\":4},\"145\":{\"n\":4,\"w\":1},\"146\":{\"n\":5,\"w\":2},\"147\":{\"n\":1,\"w\":1},\"148\":{\"n\":3,\"w\":2},\"149\":{\"n\":10,\"w\":2},\"150\":{\"n\":7,\"w\":2},\"151\":{\"n\":9,\"w\":3},\"152\":{\"n\":6,\"w\":4},\"155\":{\"n\":5,\"w\":3},\"172\":{\"n\":7,\"w\":6},\"196\":{\"n\":5,\"w\":2},\"197\":{\"n\":6,\"w\":3},\"243\":{\"n\":6,\"w\":3},\"244\":{\"n\":7,\"w\":4},\"245\":{\"n\":8,\"w\":1},\"248\":{\"n\":4,\"w\":3},\"249\":{\"n\":10,\"w\":3},\"250\":{\"n\":4,\"w\":3},\"251\":{\"n\":5,\"w\":4},\"373\":{\"n\":7,\"w\":2},\"376\":{\"n\":8,\"w\":3},\"382\":{\"n\":7,\"w\":1},\"383\":{\"n\":7,\"w\":2},\"384\":{\"n\":8,\"w\":3},\"392\":{\"n\":5,\"w\":4},\"398\":{\"n\":6,\"w\":1},\"445\":{\"n\":5,\"w\":4},\"448\":{\"n\":9,\"w\":4},\"461\":{\"n\":4,\"w\":1},\"468\":{\"n\":4,\"w\":3},\"483\":{\"n\":9,\"w\":4},\"484\":{\"n\":4,\"w\":1},\"487\":{\"n\":21,\"w\":14},\"493\":{\"n\":5,\"w\":2},\"530\":{\"n\":5,\"w\":2},\"612\":{\"n\":8,\"w\":5},\"635\":{\"n\":6,\"w\":1},\"637\":{\"n\":7,\"w\":4},\"643\":{\"n\":18,\"w\":12},\"644\":{\"n\":7,\"w\":4},\"646\":{\"n\":8,\"w\":1},\"658\":{\"n\":8,\"w\":1},\"700\":{\"n\":9,\"w\":2},\"716\":{\"n\":9,\"w\":2},\"717\":{\"n\":4,\"w\":3},\"718\":{\"n\":5,\"w\":4},\"791\":{\"n\":6,\"w\":1},\"792\":{\"n\":7,\"w\":2},\"800\":{\"n\":8,\"w\":3},\"888\":{\"n\":1,\"w\":1},\"890\":{\"n\":9,\"w\":4},\"979\":{\"n\":6,\"w\":6}},\"coins\":1544,\"ach\":[\"first\",\"ten\",\"seen50\",\"coin\",\"gacha\",\"dragon\",\"legend\",\"mine10\",\"bigHit\",\"perfect\",\"solo\",\"bond1\",\"combo4\",\"weather\",\"mast80\",\"map1\",\"daily\",\"bond4\",\"evo1\",\"evo3\",\"bond8\",\"bond12\",\"trialup\",\"boss\"],\"evo\":{\"7\":8,\"8\":9,\"147\":148,\"148\":149,\"152\":153,\"172\":25},\"streak\":2,\"best\":3,\"daily\":\"2026-11-29\",\"shop\":[],\"games\":208,\"charm\":35,\"trials\":66,\"pity\":2,\"trialUse\":{\"7\":2,\"8\":1,\"147\":1,\"148\":1,\"152\":6,\"155\":5,\"172\":2,\"urb_id\":\"979\"},\"gachaTotal\":122,\"trialUp\":2,\"map\":{\"r\":5,\"n\":0,\"stars\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1}}}"
 let RECOVERED=false, SAVED_AT=0;
 function bakProfile(){ try{ return JSON.parse(BAK_JSON); }catch(e){ return null; } }
@@ -3187,6 +3193,7 @@ const MODES={
  tower:{n:2,size:2,humans:1,label:"连胜塔"},
  coop:{n:2,size:1,humans:2,label:"双人打BOSS"},
  daily:{n:2,size:1,humans:1,label:"每日挑战"},
+ rl:{n:2,size:3,humans:1,label:"无尽试炼"},
  map:{n:2,size:2,humans:1,label:"冒险地图"}
 };
 const PCOLOR=["#ffd54f","#5ee7df","#ff8fab","#a0e57b","#ff8b8b"];
@@ -3234,6 +3241,7 @@ function setupHTML(){
     {k:"tower",tt:"🗼 连胜塔",dd:"第 "+(P.streak+1)+" 层 · 最高 "+(P.best||0)+" 层"},
     {k:"coop",tt:"🐉 双人打 BOSS",dd:"两人合力打一只强化传说"},
     {k:"daily",tt:"📅 每日挑战",dd:"今日："+today.n+(P.daily===todayKey()?" ✅已完成":"")},
+    {k:"rl",tt:"🌀 无尽试炼",dd:"连续闯关 · 最高 "+(P.rlBest||0)+" 层 · 每3层选刻印"},
     {k:"map",tt:"🗺 冒险地图",dd:"第 "+REGIONS[Math.min(P.map.r,REGIONS.length-1)].n+" 地区 · 徽章 "+Object.keys(P.map.stars).length+"/9"}
   ];
   cards.forEach(function(c){
@@ -3251,6 +3259,7 @@ function setupHTML(){
   if(CFG.mode==="tower") tip='连胜塔：每胜一层金币与难度提升，输了连胜清零。当前第 '+(P.streak+1)+' 层。';
   if(CFG.mode==="coop") tip='双人合作：两人各 1 只精灵合力挑战强化 BOSS，它会每回合回血，注意连击与道具配合。';
   if(CFG.mode==="daily") tip='今日挑战「'+today.n+'」：'+today.d+'。通关额外 +60 金币。';
+  if(CFG.mode==="rl") tip='无尽试炼：3 只精灵连续闯关，血量保留到下一层，每过 3 层从 3 个刻印里选 1 个增益；全队倒下即结束，按层数结算金币。';
   h+='<div class="tip">'+tip+' 战斗中还有天气、特性、连击、道具和随机事件。</div>';
   h+='<button class="btn" onclick="startPick()">开始挑选精灵 →</button>';
   h+='</div>';
@@ -3318,8 +3327,9 @@ function startPick(){
   const q=[];
   for(let r=0;r<size;r++) for(let i=0;i<players.length;i++) q.push({pi:i,round:r});
   S={phase:"pick",mode:CFG.mode,modeLabel:mc.label,players:players,pickQ:q,pickIdx:0,teamSize:size,used:[],logs:[],turn:0,
-     rules:(CFG.mode==="daily"?dailyRule():null), floor:(CFG.mode==="tower"?(P.streak+1):0), coop:CFG.mode==="coop",
+     rules:(CFG.mode==="daily"?dailyRule():null), floor:(CFG.mode==="tower"?(P.streak+1):(CFG.mode==="rl"?1:0)), coop:CFG.mode==="coop",
      stats:{maxCombo:0,maxHit:0}};
+  if(CFG.mode==="rl"){ S.rl={floor:1,buffs:[],buffPending:false,choices:null}; S.modeLabel="无尽试炼·第1层"; }
   if(CFG.mode==="map"&&MAPNODE){
     S.mapRow=MAPNODE.row; S.mapType=MAPNODE.type;
     S.mapR=(MAPNODE.region!=null?MAPNODE.region:Math.min(P.map.r,REGIONS.length-1));
@@ -3570,6 +3580,17 @@ function prepareBattle(){
     S.players.forEach(function(p){ if(p.ai) p.team.forEach(function(m){
       m.max=Math.round(m.max*b); m.hp=m.max; m.atk=Math.round(m.atk*b); m.spd=Math.round(m.spd*(1+0.05*((S.floor||1)-1))); }); });
   }
+  if(S.mode==="rl"){
+    const f=S.rl.floor, sc=1+0.12*(f-1);
+    S.players.forEach(function(pl){ if(pl.ai) pl.team.forEach(function(m){
+      m.max=Math.round(m.max*sc); m.hp=m.max; m.atk=Math.round(m.atk*sc); m.spd=Math.round(m.spd*(1+0.04*(f-1)));
+    }); });
+    if(f%5===0){
+      const ap=S.players[1], bm=ap.team[0];
+      bm.max=Math.round(bm.max*1.4); bm.hp=bm.max; bm.atk=Math.round(bm.atk*1.2); bm.boss=true; bm.ability="再生";
+      ap.name="精英·第"+f+"层"; ap.team=[bm]; ap.keys=[bm.id]; ap.activeIdx=0; ap.out=false; ap.boss=true;
+    }
+  }
   if(S.mode==="daily"&&rules.enemyBoost){
     S.players.forEach(function(p){ if(p.ai) p.team.forEach(function(m){
       m.max=Math.round(m.max*(1+rules.enemyBoost)); m.hp=m.max; m.atk=Math.round(m.atk*(1+rules.enemyBoost)); }); });
@@ -3599,6 +3620,7 @@ function prepareBattle(){
   // 道具
   S.players.forEach(function(p){
     if(p.ai||p.boss) return;
+    if(S.mode==="rl") return;
     if(rules.noItem) return;
     if(P.shop.length){ p.item=P.shop.shift(); saveP(); }
     else p.item=pickOne(Object.keys(ITEMS));
@@ -3910,12 +3932,12 @@ function dealDamage(attP,a,tgt,d,mv){
   if(a.combo>=2) log("⚡ "+a.name+" 打出了 "+a.combo+" 连击！","good");
   if(S.stats) S.stats.maxCombo=Math.max(S.stats.maxCombo,a.combo);
 
-  const critRate=(a.ability==="狙击手"?0.2:0.1)+(((attP&&!attP.ai&&!attP.boss&&S.bond)?(S.bond.crit||0):0));
+  const critRate=(a.ability==="狙击手"?0.2:0.1)+(a.rlCrit||0)+(((attP&&!attP.ai&&!attP.boss&&S.bond)?(S.bond.crit||0):0));
   const crit=Math.random()<critRate;
   const rush=S.turn>18?(1+(S.turn-18)*0.15):1;
   let boost=1;
   if(S.weather&&WEATHER[S.weather.k].boost.indexOf(mv.t)>=0) boost=1.5;
-  let dmg=mv.p*(a.atk/100)*statMod(a)*e*rnd(0.9,1.1)*DMG*(crit?1.5:1)*rush*cMul*boost*(a.band?1.3:1)*defTaken(d)*(a.held==="lens"?1.12:1);
+  let dmg=mv.p*(a.atk/100)*statMod(a)*e*rnd(0.9,1.1)*DMG*(crit?1.5:1)*rush*cMul*boost*(a.band?1.3:1)*defTaken(d)*(a.held==="lens"?1.12:1)*(a.rlDmg||1);
   if(a._ultMul){ dmg*=a._ultMul; if(a._ultMul>1.5) log("🔥 联携加成触发，威力大幅提升！","good"); else log("✨ 羁绊加持，威力提升！","good"); a._ultMul=null; }
   if(d.ability==="厚脂肪"&&(mv.t==="火"||mv.t==="冰")) dmg*=0.6;
   if(d.ability==="神域") dmg*=0.65;
@@ -3927,9 +3949,11 @@ function dealDamage(attP,a,tgt,d,mv){
   }
   dmg=Math.max(1,Math.round(dmg));
   // 结实 / 气势披带
-  if((d.ability==="结实"||d.held==="sash")&&!d.sturdyUsed&&d.hp===d.max&&dmg>=d.hp){
-    dmg=d.hp-1; d.sturdyUsed=true;
-    log("🛡️ "+d.name+" 靠"+(d.held==="sash"?"气势披带":"结实")+"撑住了！","good");
+  if(((d.ability==="结实"||d.held==="sash")&&!d.sturdyUsed&&d.hp===d.max&&dmg>=d.hp)||
+     (d.rlRevive&&!d.rlReviveUsed&&dmg>=d.hp)){
+    dmg=d.hp-1;
+    if(d.rlRevive&&!d.rlReviveUsed){ d.rlReviveUsed=true; log("✨ "+d.name+" 靠守护刻印免死，剩 1 点体力！","good"); }
+    else { d.sturdyUsed=true; log("🛡️ "+d.name+" 靠"+(d.held==="sash"?"气势披带":"结实")+"撑住了！","good"); }
   }
   d.hp=Math.max(0,d.hp-dmg);
   S.lastHit={pid:tgt.id,dmg:dmg,kind:crit?"crit":""};
@@ -4018,6 +4042,11 @@ function endOfTurn(){
         a.hp=Math.min(a.max,a.hp+hh);
         log("🍚 "+a.name+" 靠剩饭回复了 "+hh+" 点体力。","good");
       }
+      if(a.rlRegen&&a.hp>0&&a.hp<a.max){
+        const hh=Math.max(1,Math.round(a.max*0.03));
+        a.hp=Math.min(a.max,a.hp+hh);
+        log("💧 "+a.name+" 靠涌泉刻印回复了 "+hh+" 点体力。","good");
+      }
       if(a.held==="band"){}
     }
   });
@@ -4045,6 +4074,27 @@ function over(winner){
   bumpQuest("games",1);
   const iWon=winner&&S.players.some(function(pp){return !pp.ai&&!pp.boss&&winner.id===pp.id;});
   if(iWon) bumpQuest("win",1);
+  if(S.mode==="rl"){
+    const rlWin=!!(winner&&!winner.ai&&!winner.boss);
+    if(rlWin){
+      S.players[0].team.forEach(function(m){ if(m.used) addMastery(m.id,4); });
+      S.rl.buffPending=(S.rl.floor%3===0);
+      if(S.rl.buffPending){
+        const ks=Object.keys(RLB).slice();
+        S.rl.choices=[];
+        for(let i=0;i<3;i++){ S.rl.choices.push(ks.splice(Math.floor(Math.random()*ks.length),1)[0]); }
+      }
+      log("🌀 第 "+S.rl.floor+" 层通过！","good");
+    }else{
+      const reached=S.rl.floor-1, reward=S.rl.floor*8;
+      P.rlBest=Math.max(P.rlBest||0,reached);
+      P.coins+=reward; S.rlEnd={reward:reward};
+      log("💀 试炼止步于第 "+S.rl.floor+" 层，奖励 "+reward+" 金币。","bad");
+      saveP();
+    }
+    sfx(rlWin?"win":"lose");
+    render(); return;
+  }
   if(S.mode==="tower"){
     if(winner&&!winner.ai&&!winner.boss){ P.streak=(S.floor||1); P.best=Math.max(P.best||0,S.floor||1); }
     else P.streak=0;
@@ -4515,6 +4565,23 @@ function overHTML(){
     }else{
       h+='<button class="btn" onclick="startPick()">重新挑战本节点</button>';
       h+='<button class="btn ghost" onclick="openMap()" style="margin-top:9px">回到地图</button>';
+    }
+  }else if(S.mode==="rl"){
+    const rlWin=!!(w&&!w.ai&&!w.boss);
+    if(!rlWin){
+      h+='<p>止步于第 '+S.rl.floor+' 层 · 历史最高 '+(P.rlBest||0)+' 层</p>';
+      h+='<div class="award">🪙 试炼奖励 +'+S.rlEnd.reward+'</div>';
+      h+='<button class="btn" onclick="rlRestart()">🔄 从第 1 层重新挑战</button>';
+      h+='<button class="btn ghost" onclick="quitGame()" style="margin-top:9px">回首页</button>';
+    }else if(S.rl.buffPending){
+      h+='<p>第 '+S.rl.floor+' 层通过！三选一刻印增益</p>';
+      h+='<div class="rlbuffs">'+S.rl.choices.map(function(k){
+        return '<button class="rlbuff" onclick="chooseBuff(\''+k+'\')"><b>'+RLB[k].ic+' '+RLB[k].n+'</b><i>'+RLB[k].d+'</i></button>';
+      }).join('')+'</div>';
+    }else{
+      h+='<p>第 '+S.rl.floor+' 层通过！已获得刻印 '+S.rl.buffs.length+' 个</p>';
+      h+='<button class="btn" onclick="rlNextFloor()">进入第 '+(S.rl.floor+1)+' 层 ▶</button>';
+      h+='<button class="btn ghost" onclick="quitGame()" style="margin-top:9px">放弃回首页</button>';
     }
   }else if(S.mode==="tower"){
     if(w&&!w.ai&&!w.boss) h+='<button class="btn" onclick="startPick()">继续挑战第 '+((S.floor||1)+1)+' 层</button>';
@@ -5078,6 +5145,49 @@ function render(){
   if(lg) lg.scrollTop=lg.scrollHeight;
 }
 function quitGame(){ BOOK=false; MAPV=false; S=null; render(); }
+
+/* ================= 无尽试炼 Roguelike ================= */
+const RLB={
+ power:{ic:"⚔️",n:"力量刻印",d:"全队攻击 +12%",fn:function(m){ m.atk=Math.round(m.atk*1.12); }},
+ vital:{ic:"❤️",n:"生命刻印",d:"全队最大血量 +15%",fn:function(m){ const add=Math.round(m.max*0.15); m.max+=add; m.hp=Math.min(m.max,m.hp+add); }},
+ swift:{ic:"💨",n:"疾风刻印",d:"全队速度 +10%",fn:function(m){ m.spd=Math.round(m.spd*1.1); }},
+ focus:{ic:"🎯",n:"专注刻印",d:"全队伤害 +10%",fn:function(m){ m.rlDmg=(m.rlDmg||1)*1.1; }},
+ eagle:{ic:"🦅",n:"鹰眼刻印",d:"全队暴击率 +10%",fn:function(m){ m.rlCrit=(m.rlCrit||0)+0.1; }},
+ spring:{ic:"💧",n:"涌泉刻印",d:"每回合结束回复 3% 体力",fn:function(m){ m.rlRegen=true; }},
+ guard:{ic:"✨",n:"守护刻印",d:"一次免死机会，剩 1 点体力",fn:function(m){ m.rlRevive=true; m.rlReviveUsed=false; }},
+ mercy:{ic:"💚",n:"慈悲刻印",d:"全队立即回复 40% 体力",fn:function(m){ m.hp=Math.min(m.max,m.hp+Math.round(m.max*0.4)); }}
+};
+function chooseBuff(k){
+  const b=RLB[k]; if(!b) return;
+  S.players[0].team.forEach(function(m){ b.fn(m); });
+  S.rl.buffs.push(k); S.rl.buffPending=false; S.rl.choices=null;
+  sfx("buff"); toast("已获得："+b.ic+" "+b.n);
+  render();
+}
+function rlNextFloor(){
+  const me=S.players[0], ap=S.players[1];
+  me.team.forEach(function(m){
+    m.st={atk:0,def:0,spd:0};
+    m.combo=0; m.comboType=null; m.shield=0; m.sturdyUsed=false;
+    m.status={brn:0,par:0,psn:0};
+    m.hp=Math.min(m.max,m.hp+Math.round(m.max*0.2));
+    m.used=true;
+  });
+  me.activeIdx=0; me.out=false; me.item=null;
+  S.rl.floor++;
+  const keys=[],team=[];
+  for(let i=0;i<3;i++){
+    let id,tries=0;
+    do{ id=pickOne(MONS).id; tries++; }while(keys.indexOf(id)>=0&&tries<50);
+    keys.push(id); team.push(makeMon(id));
+  }
+  ap.name="电脑"; ap.boss=false; ap.team=team; ap.keys=keys.slice(); ap.activeIdx=0; ap.out=false; ap.item=null;
+  S.phase="battle"; S.turn=0; S.logs=[]; S.actions={}; S.queue=[]; S.selMove=null; S.lastHit=null;
+  S.weather=null; S.killedDragon=false; S.rlEnd=null;
+  S.modeLabel="无尽试炼·第"+S.rl.floor+"层";
+  startBattle();
+}
+function rlRestart(){ CFG.mode="rl"; CFG.names=[]; startPick(); }
 function openGuide(){
   const d=document.createElement('div');
   d.id='guidelayer';
