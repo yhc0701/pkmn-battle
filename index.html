@@ -52,6 +52,29 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-g
  padding:11px 13px;margin-bottom:10px;font-size:13px;color:#9fb6d8;line-height:1.6}
 .pickhead b{color:#ffd54f;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* ===== v7.9 每日任务面板 ===== */
+.dpanel{background:linear-gradient(160deg,#15233f,#101a33);border:1px solid #2a3a66;border-radius:14px;padding:10px 12px;margin:8px 0 4px}
+.dptitle{font-size:13px;font-weight:800;color:#ffd54f;margin-bottom:6px;letter-spacing:1px}
+.dprow{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:12px;color:#b9c8ec}
+.dprow .dpp{color:#8fa3cf;font-size:11.5px;white-space:nowrap;margin-left:8px}
+/* ===== 闪光/性格标记 ===== */
+.shinyic{color:#ffd83d;text-shadow:0 0 8px rgba(255,216,61,.95),0 0 16px rgba(255,180,40,.7);margin-right:3px}
+.nattag{background:#1d2c52;border:1px solid #33457c;border-radius:8px;padding:1px 7px;font-size:10px;color:#9fc0ff;font-weight:700}
+.pcard:has(.shinyic) .pspr img{filter:drop-shadow(0 0 7px rgba(255,216,61,.95))}
+/* ===== 选精灵快捷过滤（吸顶） ===== */
+.filt2{position:sticky;top:0;z-index:20;background:rgba(9,14,28,.94);backdrop-filter:blur(6px);
+ display:flex;justify-content:space-between;gap:8px;padding:7px 2px;margin:2px 0 6px;border-bottom:1px solid #22305a}
+.fgrp{display:flex;gap:5px;overflow-x:auto}
+.fbtn{flex:none;background:#101a33;border:1px solid #2a3a66;border-radius:18px;padding:5px 10px;color:#a9bbe3;
+ font-size:11px;font-weight:700;font-family:inherit;cursor:pointer}
+.fbtn.on{background:linear-gradient(160deg,#2f5bb0,#244a96);border-color:#5b86e0;color:#fff}
+@media (max-width:600px){
+  .grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .mcard{padding:5px 4px 6px;border-radius:10px}
+  .mcard img{max-width:46px;height:46px}
+  .mcard .st,.mcard .mastline{display:none}
+  .fbtn{padding:4px 8px;font-size:10.5px}
+}
 .mcard{background:linear-gradient(170deg,#16213f,#0f1730);border:1px solid #26325c;border-radius:13px;padding:7px 6px 8px;
  text-align:center;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s}
 .mcard:active{transform:scale(.95)}
@@ -700,6 +723,13 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
  color:#e9efff;font-size:12px;padding:10px 14px;border-radius:12px;max-width:320px;text-align:center;opacity:0;pointer-events:none;
  transition:.22s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.5);line-height:1.55}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
+#guidelayer{position:fixed;inset:0;z-index:9000;background:rgba(4,8,18,.7);display:flex;align-items:center;justify-content:center;padding:18px}
+.guidebox{background:linear-gradient(170deg,#17244a,#0f1834);border:1px solid #34478a;border-radius:16px;padding:18px;max-width:460px;width:100%}
+.guidebox .gtitle{font-size:16px;font-weight:900;color:#ffd54f;margin-bottom:10px}
+.gstep{font-size:12.5px;color:#c2d0f0;line-height:1.7;margin-bottom:9px}
+.gstep b{color:#8fb6ff}
+
 </style>
 <style>
 #bootloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -2853,7 +2883,7 @@ function monById(id){ return MONS.find(function(m){return m.id===id}) }
 /* ================= 档案（持久化） ================= */
 const PK="pkmn_profile_v3", PKB="pkmn_profile_v3_bak", UNLOCK=50;
 const BAK_TAG="2026-11-30-r5";
-const VER="v7.8", VERDATE="2026-12-01", VERNOTE="九地区对战背景重制 + 主视觉封面与加载页美化";
+const VER="v7.9", VERDATE="2026-12-01", VERNOTE="闪光精灵+25性格+每日任务，选精灵界面优化与新手引导";
 var BAK_JSON="{\"mastery\":{\"1\":52,\"2\":53,\"3\":64,\"4\":55,\"5\":56,\"6\":57,\"7\":60,\"8\":61,\"9\":66,\"21\":51,\"25\":55,\"26\":59,\"93\":51,\"103\":51,\"131\":58,\"133\":51,\"134\":52,\"135\":53,\"136\":54,\"143\":57,\"144\":59,\"145\":51,\"146\":52,\"147\":61,\"148\":66,\"149\":56,\"150\":57,\"151\":63,\"152\":61,\"153\":51,\"155\":51,\"172\":65,\"188\":51,\"191\":51,\"196\":55,\"197\":56,\"198\":51,\"201\":51,\"207\":51,\"215\":51,\"240\":51,\"243\":53,\"244\":54,\"245\":55,\"248\":51,\"249\":66,\"250\":57,\"251\":58,\"265\":51,\"276\":51,\"316\":51,\"329\":51,\"347\":51,\"357\":51,\"360\":51,\"365\":51,\"368\":51,\"373\":54,\"374\":51,\"376\":55,\"382\":64,\"383\":51,\"384\":52,\"392\":55,\"398\":56,\"409\":51,\"445\":52,\"448\":56,\"461\":57,\"468\":54,\"469\":51,\"483\":53,\"484\":54,\"486\":51,\"487\":201,\"493\":55,\"503\":51,\"530\":58,\"552\":51,\"566\":51,\"585\":51,\"589\":51,\"591\":51,\"599\":51,\"601\":51,\"604\":51,\"612\":79,\"620\":51,\"622\":51,\"635\":53,\"637\":51,\"640\":51,\"643\":161,\"644\":57,\"646\":58,\"658\":52,\"678\":51,\"679\":51,\"700\":53,\"713\":51,\"716\":59,\"717\":51,\"718\":52,\"788\":51,\"791\":53,\"792\":54,\"800\":55,\"817\":51,\"829\":51,\"840\":51,\"845\":51,\"849\":51,\"863\":51,\"864\":51,\"888\":10,\"890\":56,\"898\":51,\"924\":51,\"936\":51,\"948\":51,\"979\":60,\"980\":51,\"1021\":51},\"seen\":{\"1\":{\"n\":5,\"w\":2},\"2\":{\"n\":6,\"w\":3},\"3\":{\"n\":8,\"w\":5},\"4\":{\"n\":8,\"w\":1},\"5\":{\"n\":9,\"w\":2},\"6\":{\"n\":4,\"w\":3},\"7\":{\"n\":7,\"w\":5},\"8\":{\"n\":1,\"w\":1},\"9\":{\"n\":2,\"w\":1},\"25\":{\"n\":5,\"w\":4},\"26\":{\"n\":6,\"w\":1},\"131\":{\"n\":8,\"w\":1},\"133\":{\"n\":7,\"w\":2},\"134\":{\"n\":8,\"w\":3},\"135\":{\"n\":9,\"w\":4},\"136\":{\"n\":4,\"w\":1},\"143\":{\"n\":7,\"w\":4},\"144\":{\"n\":9,\"w\":4},\"145\":{\"n\":4,\"w\":1},\"146\":{\"n\":5,\"w\":2},\"147\":{\"n\":1,\"w\":1},\"148\":{\"n\":3,\"w\":2},\"149\":{\"n\":10,\"w\":2},\"150\":{\"n\":7,\"w\":2},\"151\":{\"n\":9,\"w\":3},\"152\":{\"n\":6,\"w\":4},\"155\":{\"n\":5,\"w\":3},\"172\":{\"n\":7,\"w\":6},\"196\":{\"n\":5,\"w\":2},\"197\":{\"n\":6,\"w\":3},\"243\":{\"n\":6,\"w\":3},\"244\":{\"n\":7,\"w\":4},\"245\":{\"n\":8,\"w\":1},\"248\":{\"n\":4,\"w\":3},\"249\":{\"n\":10,\"w\":3},\"250\":{\"n\":4,\"w\":3},\"251\":{\"n\":5,\"w\":4},\"373\":{\"n\":7,\"w\":2},\"376\":{\"n\":8,\"w\":3},\"382\":{\"n\":7,\"w\":1},\"383\":{\"n\":7,\"w\":2},\"384\":{\"n\":8,\"w\":3},\"392\":{\"n\":5,\"w\":4},\"398\":{\"n\":6,\"w\":1},\"445\":{\"n\":5,\"w\":4},\"448\":{\"n\":9,\"w\":4},\"461\":{\"n\":4,\"w\":1},\"468\":{\"n\":4,\"w\":3},\"483\":{\"n\":9,\"w\":4},\"484\":{\"n\":4,\"w\":1},\"487\":{\"n\":21,\"w\":14},\"493\":{\"n\":5,\"w\":2},\"530\":{\"n\":5,\"w\":2},\"612\":{\"n\":8,\"w\":5},\"635\":{\"n\":6,\"w\":1},\"637\":{\"n\":7,\"w\":4},\"643\":{\"n\":18,\"w\":12},\"644\":{\"n\":7,\"w\":4},\"646\":{\"n\":8,\"w\":1},\"658\":{\"n\":8,\"w\":1},\"700\":{\"n\":9,\"w\":2},\"716\":{\"n\":9,\"w\":2},\"717\":{\"n\":4,\"w\":3},\"718\":{\"n\":5,\"w\":4},\"791\":{\"n\":6,\"w\":1},\"792\":{\"n\":7,\"w\":2},\"800\":{\"n\":8,\"w\":3},\"888\":{\"n\":1,\"w\":1},\"890\":{\"n\":9,\"w\":4},\"979\":{\"n\":6,\"w\":6}},\"coins\":1544,\"ach\":[\"first\",\"ten\",\"seen50\",\"coin\",\"gacha\",\"dragon\",\"legend\",\"mine10\",\"bigHit\",\"perfect\",\"solo\",\"bond1\",\"combo4\",\"weather\",\"mast80\",\"map1\",\"daily\",\"bond4\",\"evo1\",\"evo3\",\"bond8\",\"bond12\",\"trialup\",\"boss\"],\"evo\":{\"7\":8,\"8\":9,\"147\":148,\"148\":149,\"152\":153,\"172\":25},\"streak\":2,\"best\":3,\"daily\":\"2026-11-29\",\"shop\":[],\"games\":208,\"charm\":35,\"trials\":66,\"pity\":2,\"trialUse\":{\"7\":2,\"8\":1,\"147\":1,\"148\":1,\"152\":6,\"155\":5,\"172\":2,\"urb_id\":\"979\"},\"gachaTotal\":122,\"trialUp\":2,\"map\":{\"r\":5,\"n\":0,\"stars\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1}}}"
 let RECOVERED=false, SAVED_AT=0;
 function bakProfile(){ try{ return JSON.parse(BAK_JSON); }catch(e){ return null; } }
@@ -2885,7 +2915,7 @@ function loadProfile(){
   if(!profValid(d)){ const sc=scanBestProfile(); if(sc.p){ d=sc.p; RECOVERED="扫描"; } }
   try{ legacy=JSON.parse(localStorage.getItem("pkmn_mastery_v2")||"null"); }catch(e){}
   const base={mastery:{},seen:{},coins:0,ach:[],evo:{},streak:0,best:0,daily:"",shop:[],games:0,
-    charm:0,trials:0,pity:0,trialUse:{},gachaTotal:0,trialUp:0,
+    charm:0,trials:0,pity:0,trialUse:{},gachaTotal:0,trialUp:0,dtask:{},
     map:{r:0,n:0,stars:{}},legend:{got:{},n:0},mega:{}};
   if(legacy&&!d) base.mastery=legacy;
   const p=Object.assign(base,d||{});
@@ -2990,6 +3020,39 @@ const ITEMS={
  bell:{n:"先制铃",ic:"🔔",d:"本回合抢先出手",price:30},
  cure:{n:"万能药",ic:"💊",d:"解除灼伤/麻痹/中毒",price:25}
 };
+/* 25 性格：本游戏三维（atk 攻击 / spd 速度 / max 体力），±10% */
+const NATURES=[
+ ["勤奋",null,null],["坦率",null,null],["害羞",null,null],["浮躁",null,null],["认真",null,null],
+ ["内敛",null,null],["慢吞吞",null,null],["冷静",null,null],["傲慢",null,null],
+ ["孤独","atk","max"],["勇敢","atk","spd"],["固执","atk","spd"],["调皮","atk","max"],
+ ["大胆","max","atk"],["淘气","max","atk"],["悠闲","max","spd"],["自大","max","spd"],
+ ["胆小","spd","atk"],["急躁","spd","max"],["爽朗","spd","max"],["天真","spd","atk"]
+];
+const SHINY_RATE=1/256;
+function pickNature(){return NATURES[Math.floor(Math.random()*NATURES.length)];}
+/* ================= 每日任务 ================= */
+const DQUEST={
+  games:{n:"完成 3 局对战",goal:3,reward:40},
+  ult:{n:"释放 2 次大招",goal:2,reward:50},
+  win:{n:"赢得 1 局胜利",goal:1,reward:60}
+};
+function ensureDaily(){
+  const tk=todayKey();
+  if(!P.dtask||P.dtask.date!==tk){
+    P.dtask={date:tk,q:{}};
+    Object.keys(DQUEST).forEach(function(k){P.dtask.q[k]={cur:0,claimed:false};});
+    saveP();
+  }
+}
+function bumpQuest(k,n){
+  ensureDaily();
+  const q=P.dtask.q[k]; if(!q||q.claimed) return;
+  q.cur=Math.min(DQUEST[k].goal,q.cur+(n||1));
+  if(q.cur>=DQUEST[k].goal){
+    q.claimed=true; P.coins+=DQUEST[k].reward; saveP();
+    toast("🎁 每日任务完成："+DQUEST[k].n+" +"+DQUEST[k].reward+"🪙");
+  }else saveP();
+}
 const WEATHER={
  晴:{ic:"☀️",boost:["火"],color:"#ffb347"},
  雨:{ic:"🌧️",boost:["水"],color:"#4fc3f7"},
@@ -3119,7 +3182,7 @@ let CFG={mode:"pvp2",names:[]};
 let S=null;
 let BOOK=false; let MAPV=false; let MAPNODE=null;
 let BK={tab:"dex",gen:0,page:0,onlySeen:false};
-let PF={q:"",type:"全部",page:0};
+let PF={q:"",type:"全部",page:0,own:"all",sort:"id"};
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function chip(t){return '<span class="t" style="background:'+(TC[t]||"#777")+'">'+t+'</span>'}
@@ -3137,7 +3200,15 @@ function setupHTML(){
   h+='<div class="hud"><span class="chip gold">🪙 '+P.coins+'</span><span class="chip dim">📖 图鉴 '+Object.keys(P.seen).length+'/1025</span>';
   h+='<span class="chip dim">🏅 成就 '+P.ach.length+'/'+ACH.length+'</span>';
   h+='<span class="chip dim" style="color:#5ee7df;border-color:#2c5d5a">🔗 羁绊 '+activeBonds().length+'/'+BONDS.length+'</span>';
-  h+='<button class="mini" onclick="openBook()">收藏册</button></div>';
+  h+='<button class="mini" onclick="openBook()">收藏册</button><button class="mini" onclick="openGuide()">❓怎么玩</button></div>';
+  ensureDaily();
+  h+='<div class="dpanel"><div class="dptitle">📅 今日任务</div>';
+  Object.keys(DQUEST).forEach(function(k){
+    const q=P.dtask.q[k], d=DQUEST[k];
+    h+='<div class="dprow"><span class="dpn">'+(q.claimed?"✅":("▫️ "))+d.n+'</span>'+
+       '<span class="dpp">'+q.cur+'/'+d.goal+' · '+d.reward+'🪙</span></div>';
+  });
+  h+='</div>';
   h+='<div class="bar" style="justify-content:flex-end;margin-top:-4px"><button class="mini" onclick="openSave()">💾 存档 / 备份</button>'+(RECOVERED?'<span class="chip" style="color:#a0e57b;border-color:#3d6b33">已载入备份 ✅ '+VER+'</span>':'')+'</div>';
   h+='<h2>选择模式</h2><div class="modes">';
   const cards=[
@@ -3176,13 +3247,20 @@ function setMode(k){ CFG.mode=k; CFG.names=[]; render(); sfx("click"); }
 function filterMons(){
   const q=PF.q.trim().replace("#","");
   const rules=S&&S.rules;
-  return MONS.filter(function(m){
+  let list=MONS.filter(function(m){
     if(rules&&rules.pick&&!rules.pick(m)) return false;
     if(PF.type!=="全部"&&m.ty.indexOf(PF.type)<0) return false;
+    if(PF.own==="mine"&&!isPersonal(m.id)) return false;
+    if(PF.own==="free"&&isPersonal(m.id)) return false;
     if(!q) return true;
     return m.name.indexOf(q)>=0||String(m.id).indexOf(q)>=0;
   });
+  if(PF.sort==="power") list=list.slice().sort(function(a,b){return (b.hpmax+b.atk*2+b.spd)-(a.hpmax+a.atk*2+a.spd);});
+  else if(PF.sort==="mast") list=list.slice().sort(function(a,b){return mastOf(b.id)-mastOf(a.id);});
+  return list;
 }
+function setOwn(k){PF.own=k;PF.page=0;render();sfx("click");}
+function setSort(k){PF.sort=k;PF.page=0;render();sfx("click");}
 const PAGE_SIZE=48;
 function setPickType(t){PF.type=t;PF.page=0;render();sfx("click");}
 function setPage(d){PF.page=Math.max(0,PF.page+d);render();sfx("click");}
@@ -3194,7 +3272,16 @@ function onSearch(v){
 function curPick(){ if(!S||S.phase!=="pick"||S.pickIdx>=S.pickQ.length) return null; return S.pickQ[S.pickIdx]; }
 function makeMon(key){
   const base=monById(key);
-  return {id:base.id,name:base.name,ty:base.ty.slice(),max:base.hpmax,hp:base.hpmax,atk:base.atk,spd:base.spd,
+  const nat=pickNature(), shiny=Math.random()<SHINY_RATE;
+  let mx=base.hpmax, at=base.atk, sp=base.spd;
+  const mod=function(stat,val){
+    if(nat[1]===stat) val*=1.1;
+    if(nat[2]===stat) val*=0.9;
+    return val;
+  };
+  mx=Math.round(mod("max",mx)); at=Math.round(mod("atk",at)); sp=Math.round(mod("spd",sp));
+  return {id:base.id,name:base.name,ty:base.ty.slice(),max:mx,hp:mx,atk:at,spd:sp,
+    nature:nat[0],shiny:shiny,
     mv:base.mv.map(function(x){return Object.assign({},x)}),status:{brn:false,par:false,psn:false},st:{atk:0},
     ability:pickOne(ABIL_KEYS),combo:0,comboType:null,band:0,bell:0,used:false,sturdyUsed:false};
 }
@@ -3221,7 +3308,7 @@ function startPick(){
     S.replay=!!MAPNODE.replay;
     S.modeLabel="冒险·"+REGIONS[S.mapR].n;
   }
-  PF={q:"",type:"全部",page:0,trial:false};
+  PF={q:"",type:"全部",page:0,trial:false,own:"all",sort:"id"};
   advancePick();
 }
 function advancePick(){
@@ -3330,7 +3417,12 @@ function pickHTML(){
     h+='<div class="tip2">还没有个人精灵，只能靠 🎲 随机挑选。同一只精灵每打完一局涨熟练度（赢 +10、输 +5），超过 '+UNLOCK+' 点就解锁成「我的精灵」。</div>';
   }
   h+='<div class="searchbar"><input id="q" placeholder="搜名字或编号，查看熟练度" value="'+esc(PF.q)+'" oninput="onSearch(this.value)"></div>';
-  h+='<div class="trow"><button class="tchip2 '+(PF.type==="全部"?"on":"")+'" onclick="setPickType(\'全部\')">全部</button>';
+  h+='<div class="filt2"><span class="fgrp">'+
+  [["all","全部"],["mine","⭐我的"],["free","未拥有"]].map(function(x){return '<button class="fbtn '+(PF.own===x[0]?'on':'')+'" onclick="setOwn(\''+x[0]+'\')">'+x[1]+'</button>';}).join("")+
+  '</span><span class="fgrp">'+
+  [["id","按编号"],["power","按强度"],["mast","熟练度"]].map(function(x){return '<button class="fbtn '+(PF.sort===x[0]?'on':'')+'" onclick="setSort(\''+x[0]+'\')">'+x[1]+'</button>';}).join("")+
+  '</span></div>';
+h+='<div class="trow"><button class="tchip2 '+(PF.type==="全部"?"on":"")+'" onclick="setPickType(\'全部\')">全部</button>';
   Object.keys(TC).forEach(function(t){
     h+='<button class="tchip2 '+(PF.type===t?"on":"")+'" style="--c:'+TC[t]+'" onclick="setPickType(\''+t+'\')">'+t+'</button>';
   });
@@ -3687,6 +3779,7 @@ function performMove(attP,mv,skipUlt){
     }
     if(isLink){ a._ultMul=1.6; }
     else if(isBond){ a._ultMul=1.3; }
+    bumpQuest("ult",1);
     S.ult={pid:attP.id,mn:a.name,mv:mv.n,ty:mv.t,col:TC[mv.t]||"#fff",icon:SPR[a.id],tp:tgt.id,pw:mv.p,_p:attP,_mv:mv,mega:!!a.mega,
       link:isLink?(S.link.makers||[]).filter(function(x){return x.name!==a.name}) : null, bond:isBond};
     S.anim=null; S.lastHit=null; render(); sfx("ult");
@@ -3858,6 +3951,9 @@ function finishCheck(){
 }
 function over(winner){
   S.phase="over"; S.winner=winner; S.anim=null; S.intro=false;
+  bumpQuest("games",1);
+  const iWon=winner&&S.players.some(function(pp){return !pp.ai&&!pp.boss&&winner.id===pp.id;});
+  if(iWon) bumpQuest("win",1);
   if(S.mode==="tower"){
     if(winner&&!winner.ai&&!winner.boss){ P.streak=(S.floor||1); P.best=Math.max(P.best||0,S.floor||1); }
     else P.streak=0;
@@ -4234,8 +4330,8 @@ function battleHTML(){
     h+='<div class="pcard '+(m.mega?"mega ":"")+(isCh?"cho":"")+(hi?" hit":"")+(atk?" attacking":"")+(dy?" dying":"")+(S.intro?" intro":"")+'"'+(S.intro?' style="animation-delay:'+(pi*90)+'ms"':'')+'>';
     h+='<div class="phead"><span class="who" style="color:'+PCOLOR[p.id%5]+'">'+esc(p.name)+'</span>'+(p.boss?'<em class="boss">BOSS</em>':(p.ai?'<em>AI</em>':''))+'<span class="teamdots">'+p.team.map(function(t){return '<i class="'+(t.hp>0?"on":"")+'"></i>'}).join("")+'</span></div>';
     h+='<div class="pbody"><div class="pinfo">';
-    h+='<div class="mname">'+(m.mega?'<span class="megaic">⚡</span>':'')+m.name+'<span class="lv">'+(p.activeIdx+1)+'/'+p.team.length+'</span></div>';
-    h+='<div class="pline">'+m.ty.map(chip).join("")+statusHTML(m)+'</div>';
+    h+='<div class="mname">'+(m.shiny?'<span class="shinyic">✨</span>':'')+(m.mega?'<span class="megaic">⚡</span>':'')+m.name+'<span class="lv">'+(p.activeIdx+1)+'/'+p.team.length+'</span></div>';
+    h+='<div class="pline">'+m.ty.map(chip).join("")+statusHTML(m)+(m.nature?'<span class="nattag">'+m.nature+'</span>':'')+'</div>';
     h+='<div class="hp"><i style="width:'+(pct*100).toFixed(1)+'%;background:'+hpColor(pct)+'"></i></div>';
     h+='<div class="hptxt">'+m.hp+' / '+m.max+'</div>';
     h+='</div><div class="pspr">';
@@ -4889,6 +4985,18 @@ function render(){
   if(lg) lg.scrollTop=lg.scrollHeight;
 }
 function quitGame(){ BOOK=false; MAPV=false; S=null; render(); }
+function openGuide(){
+  const d=document.createElement('div');
+  d.id='guidelayer';
+  d.innerHTML='<div class="guidebox"><div class="gtitle">🎮 三步上手</div>'+
+   '<div class="gstep"><b>① 选模式</b>单人打电脑最适合新手，想热闹选 2/3 人混战，冒险地图可以闯关收集徽章。</div>'+
+   '<div class="gstep"><b>② 挑精灵</b>🎲 随机抽，或用 ⭐ 我的精灵直接点名；顶部可按属性筛选、按强度排序，还能搜名字。</div>'+
+   '<div class="gstep"><b>③ 回合出招</b>每回合选招式，属性克制伤害翻倍（火克草、水克火……），大招有专属 CG，精灵倒下就换人。</div>'+
+   '<div class="gstep">💰 金币用途：扭蛋抽精灵、买道具、给精灵觉醒；每天做任务还有额外奖励。</div>'+
+   '<button class="btn" onclick="document.getElementById(\'guidelayer\').remove()">我知道了</button></div>';
+  d.onclick=function(e){if(e.target===d)d.remove();};
+  document.body.appendChild(d);
+}
 function rematch(){
   if(S.coop) S.players=S.players.filter(function(p){return !p.boss});
   S.players.forEach(function(p){
