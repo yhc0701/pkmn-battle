@@ -730,6 +730,21 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
 .gstep{font-size:12.5px;color:#c2d0f0;line-height:1.7;margin-bottom:9px}
 .gstep b{color:#8fb6ff}
 
+
+#heldlayer{position:fixed;inset:0;z-index:9000;background:rgba(4,8,18,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.heldbox{background:linear-gradient(170deg,#17244a,#0f1834);border:1px solid #34478a;border-radius:16px;padding:16px;max-width:420px;width:100%}
+.heldbox .gtitle{font-size:15px;font-weight:900;color:#ffd54f;margin-bottom:10px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;margin-bottom:6px;
+ border:1px solid #2a3a66;border-radius:11px;background:#101a33;font-size:12.5px;color:#c2d0f0;cursor:pointer}
+.hrow.on{border-color:#5b86e0;background:linear-gradient(160deg,#2b4c92,#1e3a75);color:#fff}
+.hrow i{font-style:normal;font-size:11px;color:#8fa3cf}
+.sttag{font-size:9.5px;font-weight:800;border-radius:7px;padding:1px 5px;margin-left:3px}
+.sttag.up{background:#1c3a26;color:#7ff0a8;border:1px solid #2f6b43}
+.sttag.dn{background:#3a1c22;color:#ff9a9a;border:1px solid #6b3038}
+.heldtag{font-size:11px;margin-left:4px}
+
+.evoland{margin-top:5px;width:100%;background:#14224a;border:1px solid #34478a;border-radius:9px;color:#a9c6ff;font-size:11px;font-weight:700;font-family:inherit;padding:5px 0;cursor:pointer}
+
 </style>
 <style>
 #bootloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -2843,21 +2858,21 @@ const TYPE_POOL={
 水:[MV("水枪","水",40,100),MV("水之波动","水",60,100),MV("冲浪","水",90,100),MV("水炮","水",110,80),MV("自我再生","水",0,100,"heal")],
 草:[MV("藤鞭","草",45,100),MV("飞叶快刀","草",55,95),MV("能量球","草",90,100),MV("飞叶风暴","草",130,90),MV("光合作用","草",0,100,"heal")],
 电:[MV("电击","电",40,100,"para",10),MV("电光","电",60,100,"para",10),MV("十万伏特","电",90,100,"para",10),MV("打雷","电",110,70,"para",30),MV("电磁波","电",0,90,"para",100)],
-冰:[MV("冰砾","冰",40,100,null,0,1),MV("冰冻之风","冰",55,95),MV("冰冻光束","冰",90,100),MV("暴风雪","冰",110,70),MV("雪景","冰",0,100,"atkup")],
+冰:[MV("冰砾","冰",40,100,null,0,1),MV("冰冻之风","冰",55,95),MV("冰冻光束","冰",90,100),MV("暴风雪","冰",110,70),MV("雪景","冰",0,100,"defup")],
 格斗:[MV("碎岩","格斗",40,100),MV("借力摔","格斗",60,100),MV("波导弹","格斗",80,100),MV("近身战","格斗",120,100),MV("健美","格斗",0,100,"atkup")],
 毒:[MV("毒针","毒",40,100,"psn",20),MV("酸液","毒",60,100),MV("污泥炸弹","毒",90,100,"psn",30),MV("垃圾射击","毒",110,80),MV("剧毒","毒",0,90,"psn",100)],
-地面:[MV("泥巴射击","地面",45,100),MV("挖洞","地面",80,100),MV("大地之力","地面",90,100),MV("地震","地面",100,100),MV("掷泥","地面",0,100,"atkdown")],
+地面:[MV("泥巴射击","地面",45,100),MV("挖洞","地面",80,100),MV("大地之力","地面",90,100),MV("地震","地面",100,100),MV("掷泥","地面",0,100,"defdown")],
 飞行:[MV("翅膀攻击","飞行",60,100),MV("燕返","飞行",60,100),MV("空气斩","飞行",75,95),MV("暴风","飞行",110,70),MV("羽栖","飞行",0,100,"heal")],
 超能:[MV("念力","超能",50,100),MV("精神强念","超能",90,100),MV("精神击破","超能",100,100),MV("预知未来","超能",120,100),MV("冥想","超能",0,100,"atkup")],
-虫:[MV("虫咬","虫",50,100),MV("十字剪","虫",80,100),MV("虫鸣","虫",90,100),MV("超级角击","虫",120,85),MV("蝶舞","虫",0,100,"atkup")],
-岩:[MV("落石","岩",50,95),MV("岩石封锁","岩",60,95),MV("岩崩","岩",75,90),MV("尖石攻击","岩",100,80),MV("铁壁","钢",0,100,"atkup")],
+虫:[MV("虫咬","虫",50,100),MV("十字剪","虫",80,100),MV("虫鸣","虫",90,100),MV("超级角击","虫",120,85),MV("蝶舞","虫",0,100,"setup")],
+岩:[MV("落石","岩",50,95),MV("岩石封锁","岩",60,95),MV("岩崩","岩",75,90),MV("尖石攻击","岩",100,80),MV("铁壁","钢",0,100,"defup")],
 幽灵:[MV("舌舔","幽灵",30,100,"para",30),MV("影子偷袭","幽灵",40,100,null,0,1),MV("暗影球","幽灵",80,100),MV("潜灵奇袭","幽灵",90,100),MV("诅咒","幽灵",0,100,"atkup")],
-龙:[MV("龙尾","龙",60,90),MV("龙爪","龙",80,100),MV("逆鳞","龙",120,100),MV("流星群","龙",130,90),MV("龙之舞","龙",0,100,"atkup")],
+龙:[MV("龙尾","龙",60,90),MV("龙爪","龙",80,100),MV("逆鳞","龙",120,100),MV("流星群","龙",130,90),MV("龙之舞","龙",0,100,"setup")],
 恶:[MV("咬住","恶",60,100),MV("恶意追击","恶",60,100),MV("恶之波动","恶",80,100),MV("欺诈","恶",95,100),MV("诡计","恶",0,100,"atkup")],
-钢:[MV("金属爪","钢",50,95),MV("铁头","钢",80,100),MV("加农光炮","钢",80,100),MV("彗星拳","钢",90,90),MV("铁壁","钢",0,100,"atkup")],
+钢:[MV("金属爪","钢",50,95),MV("铁头","钢",80,100),MV("加农光炮","钢",80,100),MV("彗星拳","钢",90,90),MV("铁壁","钢",0,100,"defup")],
 妖精:[MV("妖精之风","妖精",40,100),MV("魔法闪耀","妖精",80,100),MV("月亮之力","妖精",95,100),MV("嬉闹","妖精",90,90),MV("撒娇","妖精",0,100,"atkdown")]
 };
-const UTIL=[MV("剑舞","一般",0,100,"atkup"),MV("冥想","超能",0,100,"atkup"),MV("自我再生","一般",0,100,"heal"),MV("撒娇","妖精",0,100,"atkdown")];
+const UTIL=[MV("剑舞","一般",0,100,"atkup"),MV("铁壁","钢",0,100,"defup"),MV("自我再生","一般",0,100,"heal"),MV("撒娇","妖精",0,100,"atkdown")];
 const COVER=[MV("恶之波动","恶",80,100),MV("冰冻光束","冰",90,100),MV("铁头","钢",80,100),MV("能量球","草",90,100),MV("冲浪","水",90,100),MV("魔法闪耀","妖精",80,100),MV("岩崩","岩",75,90)];
 function buildMoves(id,ty){
   const A=TYPE_POOL[ty[0]], B=ty[1]?TYPE_POOL[ty[1]]:null;
@@ -2883,7 +2898,7 @@ function monById(id){ return MONS.find(function(m){return m.id===id}) }
 /* ================= 档案（持久化） ================= */
 const PK="pkmn_profile_v3", PKB="pkmn_profile_v3_bak", UNLOCK=50;
 const BAK_TAG="2026-11-30-r5";
-const VER="v7.9", VERDATE="2026-12-01", VERNOTE="闪光精灵+25性格+每日任务，选精灵界面优化与新手引导";
+const VER="v8.0", VERDATE="2026-12-01", VERNOTE="能力等级（攻防速升降）+ 6 种携带道具，战术深度补齐";
 var BAK_JSON="{\"mastery\":{\"1\":52,\"2\":53,\"3\":64,\"4\":55,\"5\":56,\"6\":57,\"7\":60,\"8\":61,\"9\":66,\"21\":51,\"25\":55,\"26\":59,\"93\":51,\"103\":51,\"131\":58,\"133\":51,\"134\":52,\"135\":53,\"136\":54,\"143\":57,\"144\":59,\"145\":51,\"146\":52,\"147\":61,\"148\":66,\"149\":56,\"150\":57,\"151\":63,\"152\":61,\"153\":51,\"155\":51,\"172\":65,\"188\":51,\"191\":51,\"196\":55,\"197\":56,\"198\":51,\"201\":51,\"207\":51,\"215\":51,\"240\":51,\"243\":53,\"244\":54,\"245\":55,\"248\":51,\"249\":66,\"250\":57,\"251\":58,\"265\":51,\"276\":51,\"316\":51,\"329\":51,\"347\":51,\"357\":51,\"360\":51,\"365\":51,\"368\":51,\"373\":54,\"374\":51,\"376\":55,\"382\":64,\"383\":51,\"384\":52,\"392\":55,\"398\":56,\"409\":51,\"445\":52,\"448\":56,\"461\":57,\"468\":54,\"469\":51,\"483\":53,\"484\":54,\"486\":51,\"487\":201,\"493\":55,\"503\":51,\"530\":58,\"552\":51,\"566\":51,\"585\":51,\"589\":51,\"591\":51,\"599\":51,\"601\":51,\"604\":51,\"612\":79,\"620\":51,\"622\":51,\"635\":53,\"637\":51,\"640\":51,\"643\":161,\"644\":57,\"646\":58,\"658\":52,\"678\":51,\"679\":51,\"700\":53,\"713\":51,\"716\":59,\"717\":51,\"718\":52,\"788\":51,\"791\":53,\"792\":54,\"800\":55,\"817\":51,\"829\":51,\"840\":51,\"845\":51,\"849\":51,\"863\":51,\"864\":51,\"888\":10,\"890\":56,\"898\":51,\"924\":51,\"936\":51,\"948\":51,\"979\":60,\"980\":51,\"1021\":51},\"seen\":{\"1\":{\"n\":5,\"w\":2},\"2\":{\"n\":6,\"w\":3},\"3\":{\"n\":8,\"w\":5},\"4\":{\"n\":8,\"w\":1},\"5\":{\"n\":9,\"w\":2},\"6\":{\"n\":4,\"w\":3},\"7\":{\"n\":7,\"w\":5},\"8\":{\"n\":1,\"w\":1},\"9\":{\"n\":2,\"w\":1},\"25\":{\"n\":5,\"w\":4},\"26\":{\"n\":6,\"w\":1},\"131\":{\"n\":8,\"w\":1},\"133\":{\"n\":7,\"w\":2},\"134\":{\"n\":8,\"w\":3},\"135\":{\"n\":9,\"w\":4},\"136\":{\"n\":4,\"w\":1},\"143\":{\"n\":7,\"w\":4},\"144\":{\"n\":9,\"w\":4},\"145\":{\"n\":4,\"w\":1},\"146\":{\"n\":5,\"w\":2},\"147\":{\"n\":1,\"w\":1},\"148\":{\"n\":3,\"w\":2},\"149\":{\"n\":10,\"w\":2},\"150\":{\"n\":7,\"w\":2},\"151\":{\"n\":9,\"w\":3},\"152\":{\"n\":6,\"w\":4},\"155\":{\"n\":5,\"w\":3},\"172\":{\"n\":7,\"w\":6},\"196\":{\"n\":5,\"w\":2},\"197\":{\"n\":6,\"w\":3},\"243\":{\"n\":6,\"w\":3},\"244\":{\"n\":7,\"w\":4},\"245\":{\"n\":8,\"w\":1},\"248\":{\"n\":4,\"w\":3},\"249\":{\"n\":10,\"w\":3},\"250\":{\"n\":4,\"w\":3},\"251\":{\"n\":5,\"w\":4},\"373\":{\"n\":7,\"w\":2},\"376\":{\"n\":8,\"w\":3},\"382\":{\"n\":7,\"w\":1},\"383\":{\"n\":7,\"w\":2},\"384\":{\"n\":8,\"w\":3},\"392\":{\"n\":5,\"w\":4},\"398\":{\"n\":6,\"w\":1},\"445\":{\"n\":5,\"w\":4},\"448\":{\"n\":9,\"w\":4},\"461\":{\"n\":4,\"w\":1},\"468\":{\"n\":4,\"w\":3},\"483\":{\"n\":9,\"w\":4},\"484\":{\"n\":4,\"w\":1},\"487\":{\"n\":21,\"w\":14},\"493\":{\"n\":5,\"w\":2},\"530\":{\"n\":5,\"w\":2},\"612\":{\"n\":8,\"w\":5},\"635\":{\"n\":6,\"w\":1},\"637\":{\"n\":7,\"w\":4},\"643\":{\"n\":18,\"w\":12},\"644\":{\"n\":7,\"w\":4},\"646\":{\"n\":8,\"w\":1},\"658\":{\"n\":8,\"w\":1},\"700\":{\"n\":9,\"w\":2},\"716\":{\"n\":9,\"w\":2},\"717\":{\"n\":4,\"w\":3},\"718\":{\"n\":5,\"w\":4},\"791\":{\"n\":6,\"w\":1},\"792\":{\"n\":7,\"w\":2},\"800\":{\"n\":8,\"w\":3},\"888\":{\"n\":1,\"w\":1},\"890\":{\"n\":9,\"w\":4},\"979\":{\"n\":6,\"w\":6}},\"coins\":1544,\"ach\":[\"first\",\"ten\",\"seen50\",\"coin\",\"gacha\",\"dragon\",\"legend\",\"mine10\",\"bigHit\",\"perfect\",\"solo\",\"bond1\",\"combo4\",\"weather\",\"mast80\",\"map1\",\"daily\",\"bond4\",\"evo1\",\"evo3\",\"bond8\",\"bond12\",\"trialup\",\"boss\"],\"evo\":{\"7\":8,\"8\":9,\"147\":148,\"148\":149,\"152\":153,\"172\":25},\"streak\":2,\"best\":3,\"daily\":\"2026-11-29\",\"shop\":[],\"games\":208,\"charm\":35,\"trials\":66,\"pity\":2,\"trialUse\":{\"7\":2,\"8\":1,\"147\":1,\"148\":1,\"152\":6,\"155\":5,\"172\":2,\"urb_id\":\"979\"},\"gachaTotal\":122,\"trialUp\":2,\"map\":{\"r\":5,\"n\":0,\"stars\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1}}}"
 let RECOVERED=false, SAVED_AT=0;
 function bakProfile(){ try{ return JSON.parse(BAK_JSON); }catch(e){ return null; } }
@@ -3280,10 +3295,13 @@ function makeMon(key){
     return val;
   };
   mx=Math.round(mod("max",mx)); at=Math.round(mod("atk",at)); sp=Math.round(mod("spd",sp));
-  return {id:base.id,name:base.name,ty:base.ty.slice(),max:mx,hp:mx,atk:at,spd:sp,
+  const m={id:base.id,name:base.name,ty:base.ty.slice(),max:mx,hp:mx,atk:at,spd:sp,
     nature:nat[0],shiny:shiny,
-    mv:base.mv.map(function(x){return Object.assign({},x)}),status:{brn:false,par:false,psn:false},st:{atk:0},
+    mv:base.mv.map(function(x){return Object.assign({},x)}),status:{brn:false,par:false,psn:false},st:{atk:0,def:0,spd:0},
     ability:pickOne(ABIL_KEYS),combo:0,comboType:null,band:0,bell:0,used:false,sturdyUsed:false};
+  const hk=(P&&P.held&&P.held[base.id])||null;
+  if(hk){ m.held=hk; applyHeld(m); }
+  return m;
 }
 function startPick(){
   CFG.names=CFG.names||[];
@@ -3462,9 +3480,59 @@ function opponentsOf(p){
 }
 function spdOf(m,p){
   const b=(p&&!p.ai&&!p.boss&&S.bond)?(1+(S.bond.spd||0)):1;
-  return m.spd*(m.status.par?0.5:1)*b;
+  return m.spd*(m.status.par?0.5:1)*b*stageMul(m.st.spd);
 }
-function statMod(m){return Math.max(0.2,1+0.2*m.st.atk)}
+function stageMul(s){return Math.max(0.25,1+0.25*(s||0))}
+function stageTxt(s){return (s>0?'+':'')+s}
+function statMod(m){return stageMul(m.st.atk)}
+function defTaken(m){return 1/stageMul(m.st.def)}
+/* ================= 携带道具（每只精灵常驻 1 件） ================= */
+const HELD={
+ left:{n:"剩饭",ic:"🍚",d:"每回合结束回复 6% 体力",price:60},
+ sash:{n:"气势披带",ic:"🎽",d:"满血时被一击秒杀会剩 1 点体力",price:70},
+ band:{n:"讲究头带",ic:"🎗️",d:"攻击永久 +15%",price:80},
+ claw:{n:"先制之爪",ic:"🪝",d:"速度永久 +20%",price:60},
+  lens:{n:"专家眼镜",ic:"🔍",d:"伤害永久 +12%",price:90},
+ glass:{n:"力量镜片",ic:"💎",d:"血量永久 +10%",price:70}
+};
+const HELD_KEYS=Object.keys(HELD);
+function heldOf(id){return (P.held&&P.held[id])||null;}
+function applyHeld(m){
+  const k=m.held; if(!k) return;
+  if(k==="band") m.atk=Math.round(m.atk*1.15);
+  if(k==="claw") m.spd=Math.round(m.spd*1.2);
+  if(k==="glass"){ m.max=Math.round(m.max*1.1); m.hp=m.max; }
+}
+function setHeld(id,k){
+  P.held=P.held||{};
+  if(k&&!P.held[id]){ if(P.coins<HELD[k].price){ toast("🪙 金币不够，需要 "+HELD[k].price); return; } P.coins-=HELD[k].price; }
+  else if(k&&P.held[id]&&P.held[id]!==k){ const old=HELD[P.held[id]]; P.coins=Math.max(0,P.coins-HELD[k].price+Math.round(old.price*0.5)); }
+  if(!k) delete P.held[id]; else P.held[id]=k;
+  saveP(); render();
+}
+function stageTags(m){
+  let s="";
+  const mk=function(k,label,ic){
+    const v=m.st[k]||0; if(!v) return "";
+    return '<span class="sttag '+(v>0?'up':'dn')+'">'+ic+label+(v>0?'+':'')+v+'</span>';
+  };
+  s+=mk("atk","攻","⚔️")+mk("def","防","🛡️")+mk("spd","速","💨");
+  return s;
+}
+function openHeld(id){
+  const cur=heldOf(id)||"";
+  let hh='<div id="heldlayer"><div class="heldbox"><div class="gtitle">🎒 给这只精灵装备</div>';
+  hh+='<div class="hrow'+(cur===""?' on':'')+'" onclick="setHeld('+id+',null);document.getElementById(\'heldlayer\').remove()"><span>🚫 不装备</span><i>免费</i></div>';
+  HELD_KEYS.forEach(function(k){
+    const it=HELD[k];
+    hh+='<div class="hrow'+(cur===k?' on':'')+'" onclick="setHeld('+id+',\''+k+'\');document.getElementById(\'heldlayer\').remove()"><span>'+it.ic+' '+it.n+'</span><i>'+it.d+' · '+it.price+'🪙</i></div>';
+  });
+  hh+='<button class="btn" onclick="document.getElementById(\'heldlayer\').remove()">关闭</button></div></div>';
+  const d=document.createElement('div');
+  d.innerHTML=hh;
+  const node=d.firstChild; node.onclick=function(e){if(e.target===node)node.remove();};
+  document.body.appendChild(node);
+}
 function effOf(atkType,defTypes){
   let e=1; const row=TYPE[atkType]||{};
   defTypes.forEach(function(d){ if(row[d]!==undefined) e*=row[d]; });
@@ -3803,10 +3871,25 @@ function performMove(attP,mv,skipUlt){
       log(a.name+" 恢复了 "+h+" 点体力。","good");
     }else if(mv.fx==="atkup"){
       if(a.st.atk>=3){ log(a.name+" 的攻击已到极限。",""); }
-      else{ a.st.atk++; sfx("buff"); log(a.name+" 的攻击提升了！","good"); }
+      else{ a.st.atk++; sfx("buff"); log(a.name+" 的攻击提升到 "+stageTxt(a.st.atk)+" 级！","good"); }
+    }else if(mv.fx==="defup"){
+      if(a.st.def>=3){ log(a.name+" 的防御已到极限。",""); }
+      else{ a.st.def++; sfx("buff"); log(a.name+" 的防御提升到 "+stageTxt(a.st.def)+" 级！","good"); }
+    }else if(mv.fx==="spdup"){
+      if(a.st.spd>=3){ log(a.name+" 的速度已到极限。",""); }
+      else{ a.st.spd++; sfx("buff"); log(a.name+" 的速度提升到 "+stageTxt(a.st.spd)+" 级！","good"); }
+    }else if(mv.fx==="setup"){
+      let up=[];
+      if(a.st.atk<3){ a.st.atk++; up.push("攻击"); }
+      if(a.st.spd<3){ a.st.spd++; up.push("速度"); }
+      sfx("buff");
+      log(a.name+" 的"+(up.length?up.join("与")+"提升了！":"能力已到极限。"),"good");
     }else if(mv.fx==="atkdown"){
       if(d.st.atk<=-3){ log(d.name+" 的攻击已到最低。",""); }
-      else{ d.st.atk--; sfx("buff"); log(d.name+" 的攻击下降了…","bad"); }
+      else{ d.st.atk--; sfx("buff"); log(d.name+" 的攻击下降到 "+stageTxt(d.st.atk)+" 级…","bad"); }
+    }else if(mv.fx==="defdown"){
+      if(d.st.def<=-3){ log(d.name+" 的防御已到最低。",""); }
+      else{ d.st.def--; sfx("buff"); log(d.name+" 的防御下降了…","bad"); }
     }
     return;
   }
@@ -3832,7 +3915,7 @@ function dealDamage(attP,a,tgt,d,mv){
   const rush=S.turn>18?(1+(S.turn-18)*0.15):1;
   let boost=1;
   if(S.weather&&WEATHER[S.weather.k].boost.indexOf(mv.t)>=0) boost=1.5;
-  let dmg=mv.p*(a.atk/100)*statMod(a)*e*rnd(0.9,1.1)*DMG*(crit?1.5:1)*rush*cMul*boost*(a.band?1.3:1);
+  let dmg=mv.p*(a.atk/100)*statMod(a)*e*rnd(0.9,1.1)*DMG*(crit?1.5:1)*rush*cMul*boost*(a.band?1.3:1)*defTaken(d)*(a.held==="lens"?1.12:1);
   if(a._ultMul){ dmg*=a._ultMul; if(a._ultMul>1.5) log("🔥 联携加成触发，威力大幅提升！","good"); else log("✨ 羁绊加持，威力提升！","good"); a._ultMul=null; }
   if(d.ability==="厚脂肪"&&(mv.t==="火"||mv.t==="冰")) dmg*=0.6;
   if(d.ability==="神域") dmg*=0.65;
@@ -3843,10 +3926,10 @@ function dealDamage(attP,a,tgt,d,mv){
     log("🛡️ "+d.name+" 的护盾碎了一层（剩 "+d.shield+"）","bad");
   }
   dmg=Math.max(1,Math.round(dmg));
-  // 结实
-  if(d.ability==="结实"&&!d.sturdyUsed&&d.hp===d.max&&dmg>=d.hp){
+  // 结实 / 气势披带
+  if((d.ability==="结实"||d.held==="sash")&&!d.sturdyUsed&&d.hp===d.max&&dmg>=d.hp){
     dmg=d.hp-1; d.sturdyUsed=true;
-    log("🛡️ "+d.name+" 靠结实撑住了！","good");
+    log("🛡️ "+d.name+" 靠"+(d.held==="sash"?"气势披带":"结实")+"撑住了！","good");
   }
   d.hp=Math.max(0,d.hp-dmg);
   S.lastHit={pid:tgt.id,dmg:dmg,kind:crit?"crit":""};
@@ -3926,9 +4009,17 @@ function endOfTurn(){
         log("🚫 "+esc(p.name)+" 的精灵全部倒下，出局！","bad");
       }
     }
-    // 回合buff复位
+    // 回合buff复位 + 剩饭回血
     const a=mon(p);
-    if(a){ a.band=0; a.bell=0; }
+    if(a){
+      a.band=0; a.bell=0;
+      if(a.held==="left"&&a.hp>0&&a.hp<a.max){
+        const hh=Math.max(1,Math.round(a.max*0.06));
+        a.hp=Math.min(a.max,a.hp+hh);
+        log("🍚 "+a.name+" 靠剩饭回复了 "+hh+" 点体力。","good");
+      }
+      if(a.held==="band"){}
+    }
   });
   render();
   setTimeout(function(){
@@ -4221,8 +4312,6 @@ function statusHTML(m){
   if(m.status.brn) s+='<span class="stico">🔥灼伤</span>';
   if(m.status.par) s+='<span class="stico">⚡麻痹</span>';
   if(m.status.psn) s+='<span class="stico">☠️中毒</span>';
-  if(m.st.atk>0) s+='<span class="stico">⬆️攻+'+m.st.atk+'</span>';
-  if(m.st.atk<0) s+='<span class="stico">⬇️攻'+m.st.atk+'</span>';
   if(m.ability) s+='<span class="stico abi">❖'+m.ability+'</span>';
   if(m.combo>=2) s+='<span class="stico combo">⚡连击x'+m.combo+'</span>';
   return s;
@@ -4331,7 +4420,7 @@ function battleHTML(){
     h+='<div class="phead"><span class="who" style="color:'+PCOLOR[p.id%5]+'">'+esc(p.name)+'</span>'+(p.boss?'<em class="boss">BOSS</em>':(p.ai?'<em>AI</em>':''))+'<span class="teamdots">'+p.team.map(function(t){return '<i class="'+(t.hp>0?"on":"")+'"></i>'}).join("")+'</span></div>';
     h+='<div class="pbody"><div class="pinfo">';
     h+='<div class="mname">'+(m.shiny?'<span class="shinyic">✨</span>':'')+(m.mega?'<span class="megaic">⚡</span>':'')+m.name+'<span class="lv">'+(p.activeIdx+1)+'/'+p.team.length+'</span></div>';
-    h+='<div class="pline">'+m.ty.map(chip).join("")+statusHTML(m)+(m.nature?'<span class="nattag">'+m.nature+'</span>':'')+'</div>';
+    h+='<div class="pline">'+m.ty.map(chip).join("")+statusHTML(m)+(m.nature?'<span class="nattag">'+m.nature+'</span>':'')+stageTags(m)+(m.held?'<span class="heldtag">'+HELD[m.held].ic+'</span>':'')+'</div>';
     h+='<div class="hp"><i style="width:'+(pct*100).toFixed(1)+'%;background:'+hpColor(pct)+'"></i></div>';
     h+='<div class="hptxt">'+m.hp+' / '+m.max+'</div>';
     h+='</div><div class="pspr">';
@@ -4375,7 +4464,9 @@ function battleHTML(){
       const ops=opponentsOf(cho);
       h+='<div class="moves">';
       m.mv.forEach(function(mv,i){
-        let ef="",md=mv.p?("威力 "+mv.p+" · 命中 "+mv.acc+(mv.pri?" · 先制":"")):"变化招式";
+        let ef="";
+        const FXLAB={atkup:"⚔️ 自身攻击↑",defup:"🛡️ 自身防御↑",spdup:"💨 自身速度↑",setup:"⚔️💨 攻击与速度↑",heal:"💚 回复体力",atkdown:"⬇️ 目标攻击↓",defdown:"⬇️ 目标防御↓",para:"⚡ 有几率麻痹",brn:"🔥 有几率灼伤",psn:"☠️ 有几率中毒",double:"🔄 连续攻击 2 次"};
+        let md=mv.p?("威力 "+mv.p+" · 命中 "+mv.acc+(mv.pri?" · 先制":"")):(FXLAB[mv.fx]||"变化招式");
         if(mv.p&&ops.length===1){
           const e=effOf(mv.t,mon(ops[0]).ty);
           ef='<span class="ef '+(e>=2?"up":e===0?"no":e<1?"down":"")+'">'+effLabel(e)+'</span>';
@@ -4507,6 +4598,8 @@ function bookMine(){
     h+='<div class="nm">'+m.name+'</div>';
     h+='<div class="typebar">'+m.ty.map(chip).join("")+'</div>';
     h+='<div class="mastxt own">熟练度 '+mastOf(m.id)+'</div>';
+    const hk=heldOf(m.id);
+    h+='<button class="evoland" onclick="event.stopPropagation();openHeld('+m.id+')">'+(hk?(HELD[hk].ic+' '+HELD[hk].n):'🎒 装备道具')+'</button>';
     if(mega) h+='<div class="mastxt" style="color:#ffd45f">✦ 已究极觉醒</div>';
     else if(mastOf(m.id)>=80) h+='<button class="evo megabtn" style="margin-top:6px;width:100%" onclick="event.stopPropagation();awakenMon('+m.id+')">⚡ 觉醒 600🪙</button>';
     else h+='<div class="mastxt">熟练度 80 可觉醒（差 '+(80-mastOf(m.id))+'）</div>';
