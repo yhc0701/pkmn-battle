@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download latest build
         run: |
-          curl -fL "https://aka.doubaocdn.com/s/yWVxBFC7Po" -o index.html
+          curl -fL "https://aka.doubaocdn.com/s/7TtpfIlP29" -o index.html
           ls -lh index.html
       - name: Commit to repo
         run: |
