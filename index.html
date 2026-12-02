@@ -2904,7 +2904,7 @@ function monById(id){ return MONS.find(function(m){return m.id===id}) }
 /* ================= 档案（持久化） ================= */
 const PK="pkmn_profile_v3", PKB="pkmn_profile_v3_bak", UNLOCK=50;
 const BAK_TAG="2026-11-30-r5";
-const VER="v8.2", VERDATE="2026-12-01", VERNOTE="存档合并：两份存档取优合并，熟练度/金币/图鉴/成就/徽章不丢";
+const VER="v8.3", VERDATE="2026-12-01", VERNOTE="无尽试炼层数收益：每层金币/熟练度递增 + 5层精英奖 + 10层大奖";
 var BAK_JSON="{\"mastery\":{\"1\":52,\"2\":53,\"3\":64,\"4\":55,\"5\":56,\"6\":57,\"7\":60,\"8\":61,\"9\":66,\"21\":51,\"25\":55,\"26\":59,\"93\":51,\"103\":51,\"131\":58,\"133\":51,\"134\":52,\"135\":53,\"136\":54,\"143\":57,\"144\":59,\"145\":51,\"146\":52,\"147\":61,\"148\":66,\"149\":56,\"150\":57,\"151\":63,\"152\":61,\"153\":51,\"155\":51,\"172\":65,\"188\":51,\"191\":51,\"196\":55,\"197\":56,\"198\":51,\"201\":51,\"207\":51,\"215\":51,\"240\":51,\"243\":53,\"244\":54,\"245\":55,\"248\":51,\"249\":66,\"250\":57,\"251\":58,\"265\":51,\"276\":51,\"316\":51,\"329\":51,\"347\":51,\"357\":51,\"360\":51,\"365\":51,\"368\":51,\"373\":54,\"374\":51,\"376\":55,\"382\":64,\"383\":51,\"384\":52,\"392\":55,\"398\":56,\"409\":51,\"445\":52,\"448\":56,\"461\":57,\"468\":54,\"469\":51,\"483\":53,\"484\":54,\"486\":51,\"487\":201,\"493\":55,\"503\":51,\"530\":58,\"552\":51,\"566\":51,\"585\":51,\"589\":51,\"591\":51,\"599\":51,\"601\":51,\"604\":51,\"612\":79,\"620\":51,\"622\":51,\"635\":53,\"637\":51,\"640\":51,\"643\":161,\"644\":57,\"646\":58,\"658\":52,\"678\":51,\"679\":51,\"700\":53,\"713\":51,\"716\":59,\"717\":51,\"718\":52,\"788\":51,\"791\":53,\"792\":54,\"800\":55,\"817\":51,\"829\":51,\"840\":51,\"845\":51,\"849\":51,\"863\":51,\"864\":51,\"888\":10,\"890\":56,\"898\":51,\"924\":51,\"936\":51,\"948\":51,\"979\":60,\"980\":51,\"1021\":51},\"seen\":{\"1\":{\"n\":5,\"w\":2},\"2\":{\"n\":6,\"w\":3},\"3\":{\"n\":8,\"w\":5},\"4\":{\"n\":8,\"w\":1},\"5\":{\"n\":9,\"w\":2},\"6\":{\"n\":4,\"w\":3},\"7\":{\"n\":7,\"w\":5},\"8\":{\"n\":1,\"w\":1},\"9\":{\"n\":2,\"w\":1},\"25\":{\"n\":5,\"w\":4},\"26\":{\"n\":6,\"w\":1},\"131\":{\"n\":8,\"w\":1},\"133\":{\"n\":7,\"w\":2},\"134\":{\"n\":8,\"w\":3},\"135\":{\"n\":9,\"w\":4},\"136\":{\"n\":4,\"w\":1},\"143\":{\"n\":7,\"w\":4},\"144\":{\"n\":9,\"w\":4},\"145\":{\"n\":4,\"w\":1},\"146\":{\"n\":5,\"w\":2},\"147\":{\"n\":1,\"w\":1},\"148\":{\"n\":3,\"w\":2},\"149\":{\"n\":10,\"w\":2},\"150\":{\"n\":7,\"w\":2},\"151\":{\"n\":9,\"w\":3},\"152\":{\"n\":6,\"w\":4},\"155\":{\"n\":5,\"w\":3},\"172\":{\"n\":7,\"w\":6},\"196\":{\"n\":5,\"w\":2},\"197\":{\"n\":6,\"w\":3},\"243\":{\"n\":6,\"w\":3},\"244\":{\"n\":7,\"w\":4},\"245\":{\"n\":8,\"w\":1},\"248\":{\"n\":4,\"w\":3},\"249\":{\"n\":10,\"w\":3},\"250\":{\"n\":4,\"w\":3},\"251\":{\"n\":5,\"w\":4},\"373\":{\"n\":7,\"w\":2},\"376\":{\"n\":8,\"w\":3},\"382\":{\"n\":7,\"w\":1},\"383\":{\"n\":7,\"w\":2},\"384\":{\"n\":8,\"w\":3},\"392\":{\"n\":5,\"w\":4},\"398\":{\"n\":6,\"w\":1},\"445\":{\"n\":5,\"w\":4},\"448\":{\"n\":9,\"w\":4},\"461\":{\"n\":4,\"w\":1},\"468\":{\"n\":4,\"w\":3},\"483\":{\"n\":9,\"w\":4},\"484\":{\"n\":4,\"w\":1},\"487\":{\"n\":21,\"w\":14},\"493\":{\"n\":5,\"w\":2},\"530\":{\"n\":5,\"w\":2},\"612\":{\"n\":8,\"w\":5},\"635\":{\"n\":6,\"w\":1},\"637\":{\"n\":7,\"w\":4},\"643\":{\"n\":18,\"w\":12},\"644\":{\"n\":7,\"w\":4},\"646\":{\"n\":8,\"w\":1},\"658\":{\"n\":8,\"w\":1},\"700\":{\"n\":9,\"w\":2},\"716\":{\"n\":9,\"w\":2},\"717\":{\"n\":4,\"w\":3},\"718\":{\"n\":5,\"w\":4},\"791\":{\"n\":6,\"w\":1},\"792\":{\"n\":7,\"w\":2},\"800\":{\"n\":8,\"w\":3},\"888\":{\"n\":1,\"w\":1},\"890\":{\"n\":9,\"w\":4},\"979\":{\"n\":6,\"w\":6}},\"coins\":1544,\"ach\":[\"first\",\"ten\",\"seen50\",\"coin\",\"gacha\",\"dragon\",\"legend\",\"mine10\",\"bigHit\",\"perfect\",\"solo\",\"bond1\",\"combo4\",\"weather\",\"mast80\",\"map1\",\"daily\",\"bond4\",\"evo1\",\"evo3\",\"bond8\",\"bond12\",\"trialup\",\"boss\"],\"evo\":{\"7\":8,\"8\":9,\"147\":148,\"148\":149,\"152\":153,\"172\":25},\"streak\":2,\"best\":3,\"daily\":\"2026-11-29\",\"shop\":[],\"games\":208,\"charm\":35,\"trials\":66,\"pity\":2,\"trialUse\":{\"7\":2,\"8\":1,\"147\":1,\"148\":1,\"152\":6,\"155\":5,\"172\":2,\"urb_id\":\"979\"},\"gachaTotal\":122,\"trialUp\":2,\"map\":{\"r\":5,\"n\":0,\"stars\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1}}}"
 let RECOVERED=false, SAVED_AT=0;
 function bakProfile(){ try{ return JSON.parse(BAK_JSON); }catch(e){ return null; } }
@@ -3329,7 +3329,7 @@ function startPick(){
   S={phase:"pick",mode:CFG.mode,modeLabel:mc.label,players:players,pickQ:q,pickIdx:0,teamSize:size,used:[],logs:[],turn:0,
      rules:(CFG.mode==="daily"?dailyRule():null), floor:(CFG.mode==="tower"?(P.streak+1):(CFG.mode==="rl"?1:0)), coop:CFG.mode==="coop",
      stats:{maxCombo:0,maxHit:0}};
-  if(CFG.mode==="rl"){ S.rl={floor:1,buffs:[],buffPending:false,choices:null}; S.modeLabel="无尽试炼·第1层"; }
+  if(CFG.mode==="rl"){ S.rl={floor:1,buffs:[],buffPending:false,choices:null,runCoins:0,runMast:0}; S.modeLabel="无尽试炼·第1层"; }
   if(CFG.mode==="map"&&MAPNODE){
     S.mapRow=MAPNODE.row; S.mapType=MAPNODE.type;
     S.mapR=(MAPNODE.region!=null?MAPNODE.region:Math.min(P.map.r,REGIONS.length-1));
@@ -4076,20 +4076,36 @@ function over(winner){
   if(iWon) bumpQuest("win",1);
   if(S.mode==="rl"){
     const rlWin=!!(winner&&!winner.ai&&!winner.boss);
+    const f=S.rl.floor;
     if(rlWin){
-      S.players[0].team.forEach(function(m){ if(m.used) addMastery(m.id,4); });
-      S.rl.buffPending=(S.rl.floor%3===0);
+      const gain=rlFloorCoins(f), mast=rlFloorMast(f);
+      const mile=rlMile(f);
+      let extraC=0, extraT=0;
+      if(mile){ extraC=mile.coins; extraT=mile.trials; }
+      const totalCoins=gain+extraC;
+      P.coins+=totalCoins;
+      if(extraT) P.trials=(P.trials||0)+extraT;
+      S.rl.runCoins=(S.rl.runCoins||0)+totalCoins;
+      S.rl.runMast=(S.rl.runMast||0)+mast;
+      S.players[0].team.forEach(function(m){ if(m.used) addMastery(m.id,mast+(mile?mile.mast:0)); });
+      log("🌀 第 "+f+" 层通过！🪙+"+gain+"（层数加成 ×"+(1+0.1*(f-1)).toFixed(1)+"）· 熟练度+"+mast,"good");
+      if(mile){
+        log("🎁 "+mile.txt+"：额外 🪙+"+extraC+(extraT?(" · 🎫+"+extraT):"")+(mile.mast?(" · 熟练度+"+mile.mast):""),"good");
+        toast("🎁 "+mile.txt+"！金币 +"+extraC+(extraT?(" · 体验卡 +"+extraT):""));
+      }
+      S.rl.buffPending=(f%3===0);
       if(S.rl.buffPending){
         const ks=Object.keys(RLB).slice();
         S.rl.choices=[];
         for(let i=0;i<3;i++){ S.rl.choices.push(ks.splice(Math.floor(Math.random()*ks.length),1)[0]); }
       }
-      log("🌀 第 "+S.rl.floor+" 层通过！","good");
+      saveP();
     }else{
-      const reached=S.rl.floor-1, reward=S.rl.floor*8;
+      const reached=f-1, bonus=Math.round(6*reached*(1+0.1*Math.max(0,reached-1)));
       P.rlBest=Math.max(P.rlBest||0,reached);
-      P.coins+=reward; S.rlEnd={reward:reward};
-      log("💀 试炼止步于第 "+S.rl.floor+" 层，奖励 "+reward+" 金币。","bad");
+      if(bonus>0) P.coins+=bonus;
+      S.rlEnd={reward:bonus,runCoins:S.rl.runCoins||0,best:P.rlBest};
+      log("💀 试炼止步于第 "+f+" 层（通过 "+reached+" 层），结算奖励 🪙+"+bonus+"。","bad");
       saveP();
     }
     sfx(rlWin?"win":"lose");
@@ -4450,6 +4466,7 @@ function battleHTML(){
     h+='</div>';
   }
   h+='<div class="bar"><span class="chip">第 '+S.turn+' 回合</span><span class="chip dim">'+(S.modeLabel||"对战")+(S.floor?' 第'+S.floor+'层':'')+'</span>';
+  if(S.mode==="rl"&&S.rl) h+='<span class="chip gold" style="font-size:11px">🪙 过关 +'+rlFloorCoins(S.rl.floor)+'</span>';
   if(S.weather) h+='<span class="chip" style="color:'+WEATHER[S.weather.k].color+';border-color:'+WEATHER[S.weather.k].color+'55">'+WEATHER[S.weather.k].ic+S.weather.k+' '+S.weather.left+'</span>';
   if(S.bondN) h+='<span class="chip" style="color:#5ee7df;border-color:#2c5d5a">🔗羁绊 '+S.bondN+'</span>';
   h+='<button class="mini" onclick="toggleSFX()">'+(SFX?"🔊":"🔇")+'</button><button class="mini nm" onclick="quitGame()">重开</button></div>';
@@ -4569,17 +4586,22 @@ function overHTML(){
   }else if(S.mode==="rl"){
     const rlWin=!!(w&&!w.ai&&!w.boss);
     if(!rlWin){
-      h+='<p>止步于第 '+S.rl.floor+' 层 · 历史最高 '+(P.rlBest||0)+' 层</p>';
-      h+='<div class="award">🪙 试炼奖励 +'+S.rlEnd.reward+'</div>';
+      h+='<p>止步于第 '+S.rl.floor+' 层 · 已通过 '+(S.rl.floor-1)+' 层 · 历史最高 '+(P.rlBest||0)+' 层</p>';
+      h+='<div class="award">🪙 本局累计 +'+(S.rlEnd.runCoins||0)+'（含层数递增奖励）<br>🏁 止步结算 +'+S.rlEnd.reward+'<br><b style="color:#ffd54f">合计 🪙 +'+((S.rlEnd.runCoins||0)+S.rlEnd.reward)+'</b></div>';
+      h+='<div class="tip2" style="margin-bottom:8px;font-size:12px">下一局打到第 3 层可拿 🪙+'+(rlFloorCoins(1)+rlFloorCoins(2)+rlFloorCoins(3))+'，第 5 层精英奖 🪙+30 🎫+1，第 10 层大奖 🪙+80 🎫+2</div>';
       h+='<button class="btn" onclick="rlRestart()">🔄 从第 1 层重新挑战</button>';
       h+='<button class="btn ghost" onclick="quitGame()" style="margin-top:9px">回首页</button>';
     }else if(S.rl.buffPending){
-      h+='<p>第 '+S.rl.floor+' 层通过！三选一刻印增益</p>';
+      h+='<p>第 '+S.rl.floor+' 层通过！本局累计 🪙+'+(S.rl.runCoins||0)+'</p>';
+      h+='<div class="award" style="margin-bottom:6px">🪙 本层奖励 +'+rlFloorCoins(S.rl.floor)+' · 熟练度+'+rlFloorMast(S.rl.floor)+'</div>';
+      h+='<p>三选一刻印增益</p>';
       h+='<div class="rlbuffs">'+S.rl.choices.map(function(k){
         return '<button class="rlbuff" onclick="chooseBuff(\''+k+'\')"><b>'+RLB[k].ic+' '+RLB[k].n+'</b><i>'+RLB[k].d+'</i></button>';
       }).join('')+'</div>';
     }else{
-      h+='<p>第 '+S.rl.floor+' 层通过！已获得刻印 '+S.rl.buffs.length+' 个</p>';
+      h+='<p>第 '+S.rl.floor+' 层通过！本局累计 🪙+'+(S.rl.runCoins||0)+' · 熟练度+'+(S.rl.runMast||0)+'</p>';
+      h+='<div class="award" style="margin-bottom:6px">🪙 本层奖励 +'+rlFloorCoins(S.rl.floor)+'（层数加成 ×'+(1+0.1*(S.rl.floor-1)).toFixed(1)+'）· 熟练度+'+rlFloorMast(S.rl.floor)+'</div>';
+      h+='<div class="tip2" style="margin-bottom:8px;font-size:12px">'+rlNextTip(S.rl.floor)+'</div>';
       h+='<button class="btn" onclick="rlNextFloor()">进入第 '+(S.rl.floor+1)+' 层 ▶</button>';
       h+='<button class="btn ghost" onclick="quitGame()" style="margin-top:9px">放弃回首页</button>';
     }
@@ -5252,6 +5274,18 @@ function render(){
 function quitGame(){ BOOK=false; MAPV=false; S=null; render(); }
 
 /* ================= 无尽试炼 Roguelike ================= */
+/* 层数收益：层数越高，单层金币与熟练度越丰厚（每层 +10% 递增） */
+function rlFloorCoins(f){ return Math.round((8+2*f)*(1+0.1*(f-1))); }
+function rlFloorMast(f){ return 4+Math.min(8,Math.floor(f/2)); }
+function rlMile(f){
+  if(f%10===0) return {coins:80,trials:2,mast:6,txt:"每 10 层大奖"};
+  if(f%5===0)  return {coins:30,trials:1,mast:0,txt:"精英层奖励"};
+  return null;
+}
+function rlNextTip(f){
+  const c=rlFloorCoins(f+1), m=rlMile(f+1);
+  return "下一层（第 "+(f+1)+" 层）过关：🪙+"+c+" · 熟练度+"+rlFloorMast(f+1)+(m?(" · "+m.txt+" 🪙+"+m.coins+(m.trials?(" 🎫+"+m.trials):"")):"");
+}
 const RLB={
  power:{ic:"⚔️",n:"力量刻印",d:"全队攻击 +12%",fn:function(m){ m.atk=Math.round(m.atk*1.12); }},
  vital:{ic:"❤️",n:"生命刻印",d:"全队最大血量 +15%",fn:function(m){ const add=Math.round(m.max*0.15); m.max+=add; m.hp=Math.min(m.max,m.hp+add); }},
