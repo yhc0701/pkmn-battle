@@ -1,5 +1,5 @@
 name: sync-game
-# v8.3 build source
+# v8.4 build source
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
         run: |
           mkdir -p _dl
           cd _dl
-          curl -fL -A "Mozilla/5.0" "https://aka.doubaocdn.com/s/WzYUgrOwzX" -o index.html
+          curl -fL -A "Mozilla/5.0" "https://aka.doubaocdn.com/s/Ph6ULOxc6U" -o index.html
           ls -lh index.html
           cd ..
           mv _dl/index.html index.html
@@ -26,6 +26,6 @@ jobs:
           if git diff --cached --quiet; then echo "no change"; else
             git config user.name sync-bot
             git config user.email bot@users.noreply.github.com
-            git commit -m "sync build v8.3 $(date -u +%Y-%m-%d_%H:%M) [skip-sync]"
+            git commit -m "sync build v8.4 $(date -u +%Y-%m-%d_%H:%M) [skip-sync]"
             git push
           fi
