@@ -2904,7 +2904,7 @@ function monById(id){ return MONS.find(function(m){return m.id===id}) }
 /* ================= 档案（持久化） ================= */
 const PK="pkmn_profile_v3", PKB="pkmn_profile_v3_bak", UNLOCK=50;
 const BAK_TAG="2026-11-30-r5";
-const VER="v8.4", VERDATE="2026-12-01", VERNOTE="无尽试炼收益加码：首层 90 金币起，逐层递增，5层精英奖 200，10层大奖 500";
+const VER="v8.5", VERDATE="2026-12-01", VERNOTE="存档雷达：扫描本机全部存档与自动快照，一键恢复/合并；修复旧备份误覆盖";
 var BAK_JSON="{\"mastery\":{\"1\":52,\"2\":53,\"3\":64,\"4\":55,\"5\":56,\"6\":57,\"7\":60,\"8\":61,\"9\":66,\"21\":51,\"25\":55,\"26\":59,\"93\":51,\"103\":51,\"131\":58,\"133\":51,\"134\":52,\"135\":53,\"136\":54,\"143\":57,\"144\":59,\"145\":51,\"146\":52,\"147\":61,\"148\":66,\"149\":56,\"150\":57,\"151\":63,\"152\":61,\"153\":51,\"155\":51,\"172\":65,\"188\":51,\"191\":51,\"196\":55,\"197\":56,\"198\":51,\"201\":51,\"207\":51,\"215\":51,\"240\":51,\"243\":53,\"244\":54,\"245\":55,\"248\":51,\"249\":66,\"250\":57,\"251\":58,\"265\":51,\"276\":51,\"316\":51,\"329\":51,\"347\":51,\"357\":51,\"360\":51,\"365\":51,\"368\":51,\"373\":54,\"374\":51,\"376\":55,\"382\":64,\"383\":51,\"384\":52,\"392\":55,\"398\":56,\"409\":51,\"445\":52,\"448\":56,\"461\":57,\"468\":54,\"469\":51,\"483\":53,\"484\":54,\"486\":51,\"487\":201,\"493\":55,\"503\":51,\"530\":58,\"552\":51,\"566\":51,\"585\":51,\"589\":51,\"591\":51,\"599\":51,\"601\":51,\"604\":51,\"612\":79,\"620\":51,\"622\":51,\"635\":53,\"637\":51,\"640\":51,\"643\":161,\"644\":57,\"646\":58,\"658\":52,\"678\":51,\"679\":51,\"700\":53,\"713\":51,\"716\":59,\"717\":51,\"718\":52,\"788\":51,\"791\":53,\"792\":54,\"800\":55,\"817\":51,\"829\":51,\"840\":51,\"845\":51,\"849\":51,\"863\":51,\"864\":51,\"888\":10,\"890\":56,\"898\":51,\"924\":51,\"936\":51,\"948\":51,\"979\":60,\"980\":51,\"1021\":51},\"seen\":{\"1\":{\"n\":5,\"w\":2},\"2\":{\"n\":6,\"w\":3},\"3\":{\"n\":8,\"w\":5},\"4\":{\"n\":8,\"w\":1},\"5\":{\"n\":9,\"w\":2},\"6\":{\"n\":4,\"w\":3},\"7\":{\"n\":7,\"w\":5},\"8\":{\"n\":1,\"w\":1},\"9\":{\"n\":2,\"w\":1},\"25\":{\"n\":5,\"w\":4},\"26\":{\"n\":6,\"w\":1},\"131\":{\"n\":8,\"w\":1},\"133\":{\"n\":7,\"w\":2},\"134\":{\"n\":8,\"w\":3},\"135\":{\"n\":9,\"w\":4},\"136\":{\"n\":4,\"w\":1},\"143\":{\"n\":7,\"w\":4},\"144\":{\"n\":9,\"w\":4},\"145\":{\"n\":4,\"w\":1},\"146\":{\"n\":5,\"w\":2},\"147\":{\"n\":1,\"w\":1},\"148\":{\"n\":3,\"w\":2},\"149\":{\"n\":10,\"w\":2},\"150\":{\"n\":7,\"w\":2},\"151\":{\"n\":9,\"w\":3},\"152\":{\"n\":6,\"w\":4},\"155\":{\"n\":5,\"w\":3},\"172\":{\"n\":7,\"w\":6},\"196\":{\"n\":5,\"w\":2},\"197\":{\"n\":6,\"w\":3},\"243\":{\"n\":6,\"w\":3},\"244\":{\"n\":7,\"w\":4},\"245\":{\"n\":8,\"w\":1},\"248\":{\"n\":4,\"w\":3},\"249\":{\"n\":10,\"w\":3},\"250\":{\"n\":4,\"w\":3},\"251\":{\"n\":5,\"w\":4},\"373\":{\"n\":7,\"w\":2},\"376\":{\"n\":8,\"w\":3},\"382\":{\"n\":7,\"w\":1},\"383\":{\"n\":7,\"w\":2},\"384\":{\"n\":8,\"w\":3},\"392\":{\"n\":5,\"w\":4},\"398\":{\"n\":6,\"w\":1},\"445\":{\"n\":5,\"w\":4},\"448\":{\"n\":9,\"w\":4},\"461\":{\"n\":4,\"w\":1},\"468\":{\"n\":4,\"w\":3},\"483\":{\"n\":9,\"w\":4},\"484\":{\"n\":4,\"w\":1},\"487\":{\"n\":21,\"w\":14},\"493\":{\"n\":5,\"w\":2},\"530\":{\"n\":5,\"w\":2},\"612\":{\"n\":8,\"w\":5},\"635\":{\"n\":6,\"w\":1},\"637\":{\"n\":7,\"w\":4},\"643\":{\"n\":18,\"w\":12},\"644\":{\"n\":7,\"w\":4},\"646\":{\"n\":8,\"w\":1},\"658\":{\"n\":8,\"w\":1},\"700\":{\"n\":9,\"w\":2},\"716\":{\"n\":9,\"w\":2},\"717\":{\"n\":4,\"w\":3},\"718\":{\"n\":5,\"w\":4},\"791\":{\"n\":6,\"w\":1},\"792\":{\"n\":7,\"w\":2},\"800\":{\"n\":8,\"w\":3},\"888\":{\"n\":1,\"w\":1},\"890\":{\"n\":9,\"w\":4},\"979\":{\"n\":6,\"w\":6}},\"coins\":1544,\"ach\":[\"first\",\"ten\",\"seen50\",\"coin\",\"gacha\",\"dragon\",\"legend\",\"mine10\",\"bigHit\",\"perfect\",\"solo\",\"bond1\",\"combo4\",\"weather\",\"mast80\",\"map1\",\"daily\",\"bond4\",\"evo1\",\"evo3\",\"bond8\",\"bond12\",\"trialup\",\"boss\"],\"evo\":{\"7\":8,\"8\":9,\"147\":148,\"148\":149,\"152\":153,\"172\":25},\"streak\":2,\"best\":3,\"daily\":\"2026-11-29\",\"shop\":[],\"games\":208,\"charm\":35,\"trials\":66,\"pity\":2,\"trialUse\":{\"7\":2,\"8\":1,\"147\":1,\"148\":1,\"152\":6,\"155\":5,\"172\":2,\"urb_id\":\"979\"},\"gachaTotal\":122,\"trialUp\":2,\"map\":{\"r\":5,\"n\":0,\"stars\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1}}}"
 let RECOVERED=false, SAVED_AT=0;
 function bakProfile(){ try{ return JSON.parse(BAK_JSON); }catch(e){ return null; } }
@@ -2931,7 +2931,7 @@ function loadProfile(){
   let d=null, legacy=null;
   try{ d=JSON.parse(localStorage.getItem(PK)||"null"); }catch(e){}
   const BAK0=bakProfile();
-  if(profValid(BAK0)&&(!profValid(d)||(d._tag!==BAK_TAG&&profScore(BAK0)>=profScore(d)))){ d=BAK0; RECOVERED="最新备份(r5)"; }
+  if(!profValid(d)&&profValid(BAK0)){ d=BAK0; RECOVERED="内置备份"; }
   if(!profValid(d)){ try{ const b=JSON.parse(localStorage.getItem(PKB)||"null"); if(profValid(b)){ d=b; RECOVERED="本地备份"; } }catch(e){} }
   if(!profValid(d)){ const sc=scanBestProfile(); if(sc.p){ d=sc.p; RECOVERED="扫描"; } }
   try{ legacy=JSON.parse(localStorage.getItem("pkmn_mastery_v2")||"null"); }catch(e){}
@@ -2958,10 +2958,29 @@ let P=loadProfile();
 P._tag=BAK_TAG;
 function saveP(){
   try{
+    const js=JSON.stringify(P);
     const prev=localStorage.getItem(PK);
-    if(prev&&prev.length>40&&prev!==JSON.stringify(P)) localStorage.setItem(PKB,prev);
+    if(prev&&prev.length>40&&prev!==js) localStorage.setItem(PKB,prev);
     SAVED_AT=Date.now();
-    localStorage.setItem(PK,JSON.stringify(P));
+    localStorage.setItem(PK,js);
+    snapRotate(js);
+    P._ts=Date.now();
+  }catch(e){}
+}
+/* 轮转快照：保留最近 6 份不同状态，防止一次误覆盖就把进度彻底覆盖掉 */
+function snapRotate(js){
+  try{
+    const last=localStorage.getItem("pkmn_snap_0");
+    if(last===js) return;
+    const now=Date.now();
+    const lt=+(localStorage.getItem("pkmn_snap_t")||0);
+    if(now-lt<20000&&last&&last.length>40) return; // 20 秒内不重复刷快照
+    for(let i=5;i>=1;i--){
+      const v=localStorage.getItem("pkmn_snap_"+(i-1));
+      if(v) localStorage.setItem("pkmn_snap_"+i,v);
+    }
+    localStorage.setItem("pkmn_snap_0",js);
+    localStorage.setItem("pkmn_snap_t",String(now));
   }catch(e){}
 }
 function mastOf(id){ return P.mastery[id]||0 }
@@ -5183,6 +5202,91 @@ function mergeRows(a,b,m){
   R.push(["试炼最高层",a.rlBest||0,b.rlBest||0,m.rlBest||0]);
   return R;
 }
+/* ================= 存档雷达：列出本机所有可恢复存档 ================= */
+const SNAP_K="pkmn_snap_", SNAP_N=6;
+function candInfo(k,v){
+  const ms=Object.keys(v.mastery||{}).filter(function(x){return (v.mastery[x]||0)>UNLOCK;}).length;
+  return {
+    key:k, prof:v,
+    ms:ms, seen:Object.keys(v.seen||{}).length, coins:v.coins||0,
+    ach:(v.ach||[]).length, rl:v.rlBest||0, games:v.games||0,
+    tag:v._tag||"", ts:v._ts||0,
+    score: ms*20+Object.keys(v.seen||{}).length*6+(v.ach||[]).length*2+Math.min(150,(v.coins||0)/60)+(v.rlBest||0)*8+(v.games||0)
+  };
+}
+function collectCands(){
+  const out=[], seenJs={};
+  const push=function(k,v){
+    if(!profValid(v)) return;
+    const js=JSON.stringify(v);
+    if(seenJs[js]) return;
+    seenJs[js]=1;
+    out.push(candInfo(k,v));
+  };
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(!k||k.indexOf("pkmn")<0) continue;
+      if(k==="pkmn_snap_t") continue;
+      let v=null; try{ v=JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ continue; }
+      push(k,v);
+    }
+  }catch(e){}
+  out.sort(function(a,b){ return b.score-a.score; });
+  return out;
+}
+function fmtTs(t){ if(!t) return ""; const d=new Date(t); return d.getMonth()+1+"/"+d.getDate()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+function openRadar(){
+  let ov=document.getElementById("radarov");
+  if(ov&&ov.parentNode) ov.parentNode.removeChild(ov);
+  const cands=collectCands();
+  ov=document.createElement("div"); ov.className="overlay"; ov.id="radarov";
+  let h='<div class="panel" style="text-align:left;max-width:350px">';
+  h+='<h3 style="text-align:left;margin:0 0 6px">📡 存档雷达</h3>';
+  h+='<div style="font-size:11.5px;color:#9fb6d8;line-height:1.7;margin-bottom:10px">扫描这台设备浏览器里保存的所有存档（含自动快照）。找到更完整的一份，可以一键恢复或与当前合并。</div>';
+  if(!cands.length){
+    h+='<div style="font-size:12.5px;color:#ff8b8b">这台设备上没扫到任何存档。若你上次是在别的设备/别的 App 里玩的，需要用当时的链接、在当时的设备打开。</div>';
+  }else{
+    h+='<div style="border:1px solid #26325c;border-radius:10px;overflow:hidden">';
+    cands.forEach(function(c,i){
+      const cur=(c.key===PK);
+      h+='<div style="padding:9px 10px;font-size:12px;background:'+(i%2?'#0f1830':'#111c38')+'">';
+      h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">';
+      h+='<b style="color:'+(cur?'#5ee7df':'#e9efff')+'">'+c.ms+' 只精灵 · '+(c.rl?('无尽 ' + c.rl + ' 层'):('局数 '+c.games))+'</b>';
+      h+='<span style="color:#8b9cc5;font-size:11px">'+fmtTs(c.ts)+'</span></div>';
+      h+='<div style="color:#8b9cc5;font-size:11px;margin-top:3px">🪙 '+c.coins+' · 图鉴 '+c.seen+' · 成就 '+c.ach+(cur?' · <span style="color:#5ee7df">当前</span>':'')+'</div>';
+      if(!cur){
+        h+='<div style="display:flex;gap:6px;margin-top:6px">';
+        h+='<button class="mini" style="flex:1;background:#2b4c92;color:#fff;border-color:#5b86e0" onclick="radarUse(\''+c.key+'\')">恢复这份</button>';
+        h+='<button class="mini" style="flex:1" onclick="radarMerge(\''+c.key+'\')">合并到当前</button>';
+        h+='</div>';
+      }
+      h+='</div>';
+    });
+    h+='</div>';
+  }
+  h+='<button class="btn ghost" style="width:100%;padding:11px;font-size:13px;margin-top:10px" onclick="closeRadar()">关闭</button>';
+  h+='</div>';
+  ov.innerHTML=h;
+  document.body.appendChild(ov);
+}
+function closeRadar(){ const el=document.getElementById("radarov"); if(el&&el.parentNode) el.parentNode.removeChild(el); }
+function radarUse(k){
+  let v=null; try{ v=JSON.parse(localStorage.getItem(k)||"null"); }catch(e){}
+  if(!profValid(v)){ toast("这份存档读不出来"); return; }
+  applySave(v,"恢复存档");
+  closeRadar(); closeSave();
+}
+function radarMerge(k){
+  let v=null; try{ v=JSON.parse(localStorage.getItem(k)||"null"); }catch(e){}
+  if(!profValid(v)){ toast("这份存档读不出来"); return; }
+  const m=mergeProfile(P,v);
+  try{ localStorage.setItem(PK,JSON.stringify(m)); }catch(e){}
+  P=loadProfile(); saveP(); render();
+  closeRadar(); closeSave();
+  toast("已合并："+saveSummary(P));
+  sfx("win");
+}
 function openMerge(){
   let ov=document.getElementById("mergeov");
   if(ov&&ov.parentNode) ov.parentNode.removeChild(ov);
@@ -5250,6 +5354,7 @@ function openSave(){
   h+='<textarea id="impcode" placeholder="把存档码粘贴到这里…" style="width:100%;height:66px;font-size:11px;background:#0d1528;color:#e9efff;border:1px solid #2b3a68;border-radius:10px;padding:8px"></textarea>';
   h+='<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;padding:11px;font-size:13px;background:linear-gradient(135deg,#5ee7df,#7b5cff)" onclick="importSave()">导入存档</button>';
   h+='<button class="btn ghost" style="flex:1;padding:11px;font-size:13px" onclick="scanRestore()">扫描本机找回</button></div>';
+  h+='<button class="btn" style="width:100%;padding:11px;font-size:13px;margin-top:10px;background:linear-gradient(135deg,#5ee7df,#7b5cff)" onclick="openRadar()">📡 存档雷达（扫描本机所有存档）</button>';
   h+='<div style="height:1px;background:#26325c;margin:14px 0"></div>';
   h+='<div style="font-size:12px;color:#a0e57b;margin-bottom:5px">③ 两份存档合并取优</div>';
   h+='<div style="font-size:11px;color:#7d8cb5;margin-bottom:8px;line-height:1.6">换过链接或设备时可能有两份存档，合并后熟练度/金币/图鉴/成就取两边更高值，不丢数据。</div>';
