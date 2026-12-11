@@ -2904,7 +2904,7 @@ function monById(id){ return MONS.find(function(m){return m.id===id}) }
 /* ================= 档案（持久化） ================= */
 const PK="pkmn_profile_v3", PKB="pkmn_profile_v3_bak", UNLOCK=50;
 const BAK_TAG="2026-11-30-r5";
-const VER="v8.5", VERDATE="2026-12-01", VERNOTE="存档雷达：扫描本机全部存档与自动快照，一键恢复/合并；修复旧备份误覆盖";
+const VER="v8.6", VERDATE="2026-12-01", VERNOTE="数值平衡：对手按层数温和成长，攻/血差距收窄；高层才出神兽；战斗顶栏显示对手倍率";
 var BAK_JSON="{\"mastery\":{\"1\":52,\"2\":53,\"3\":64,\"4\":55,\"5\":56,\"6\":57,\"7\":60,\"8\":61,\"9\":66,\"21\":51,\"25\":55,\"26\":59,\"93\":51,\"103\":51,\"131\":58,\"133\":51,\"134\":52,\"135\":53,\"136\":54,\"143\":57,\"144\":59,\"145\":51,\"146\":52,\"147\":61,\"148\":66,\"149\":56,\"150\":57,\"151\":63,\"152\":61,\"153\":51,\"155\":51,\"172\":65,\"188\":51,\"191\":51,\"196\":55,\"197\":56,\"198\":51,\"201\":51,\"207\":51,\"215\":51,\"240\":51,\"243\":53,\"244\":54,\"245\":55,\"248\":51,\"249\":66,\"250\":57,\"251\":58,\"265\":51,\"276\":51,\"316\":51,\"329\":51,\"347\":51,\"357\":51,\"360\":51,\"365\":51,\"368\":51,\"373\":54,\"374\":51,\"376\":55,\"382\":64,\"383\":51,\"384\":52,\"392\":55,\"398\":56,\"409\":51,\"445\":52,\"448\":56,\"461\":57,\"468\":54,\"469\":51,\"483\":53,\"484\":54,\"486\":51,\"487\":201,\"493\":55,\"503\":51,\"530\":58,\"552\":51,\"566\":51,\"585\":51,\"589\":51,\"591\":51,\"599\":51,\"601\":51,\"604\":51,\"612\":79,\"620\":51,\"622\":51,\"635\":53,\"637\":51,\"640\":51,\"643\":161,\"644\":57,\"646\":58,\"658\":52,\"678\":51,\"679\":51,\"700\":53,\"713\":51,\"716\":59,\"717\":51,\"718\":52,\"788\":51,\"791\":53,\"792\":54,\"800\":55,\"817\":51,\"829\":51,\"840\":51,\"845\":51,\"849\":51,\"863\":51,\"864\":51,\"888\":10,\"890\":56,\"898\":51,\"924\":51,\"936\":51,\"948\":51,\"979\":60,\"980\":51,\"1021\":51},\"seen\":{\"1\":{\"n\":5,\"w\":2},\"2\":{\"n\":6,\"w\":3},\"3\":{\"n\":8,\"w\":5},\"4\":{\"n\":8,\"w\":1},\"5\":{\"n\":9,\"w\":2},\"6\":{\"n\":4,\"w\":3},\"7\":{\"n\":7,\"w\":5},\"8\":{\"n\":1,\"w\":1},\"9\":{\"n\":2,\"w\":1},\"25\":{\"n\":5,\"w\":4},\"26\":{\"n\":6,\"w\":1},\"131\":{\"n\":8,\"w\":1},\"133\":{\"n\":7,\"w\":2},\"134\":{\"n\":8,\"w\":3},\"135\":{\"n\":9,\"w\":4},\"136\":{\"n\":4,\"w\":1},\"143\":{\"n\":7,\"w\":4},\"144\":{\"n\":9,\"w\":4},\"145\":{\"n\":4,\"w\":1},\"146\":{\"n\":5,\"w\":2},\"147\":{\"n\":1,\"w\":1},\"148\":{\"n\":3,\"w\":2},\"149\":{\"n\":10,\"w\":2},\"150\":{\"n\":7,\"w\":2},\"151\":{\"n\":9,\"w\":3},\"152\":{\"n\":6,\"w\":4},\"155\":{\"n\":5,\"w\":3},\"172\":{\"n\":7,\"w\":6},\"196\":{\"n\":5,\"w\":2},\"197\":{\"n\":6,\"w\":3},\"243\":{\"n\":6,\"w\":3},\"244\":{\"n\":7,\"w\":4},\"245\":{\"n\":8,\"w\":1},\"248\":{\"n\":4,\"w\":3},\"249\":{\"n\":10,\"w\":3},\"250\":{\"n\":4,\"w\":3},\"251\":{\"n\":5,\"w\":4},\"373\":{\"n\":7,\"w\":2},\"376\":{\"n\":8,\"w\":3},\"382\":{\"n\":7,\"w\":1},\"383\":{\"n\":7,\"w\":2},\"384\":{\"n\":8,\"w\":3},\"392\":{\"n\":5,\"w\":4},\"398\":{\"n\":6,\"w\":1},\"445\":{\"n\":5,\"w\":4},\"448\":{\"n\":9,\"w\":4},\"461\":{\"n\":4,\"w\":1},\"468\":{\"n\":4,\"w\":3},\"483\":{\"n\":9,\"w\":4},\"484\":{\"n\":4,\"w\":1},\"487\":{\"n\":21,\"w\":14},\"493\":{\"n\":5,\"w\":2},\"530\":{\"n\":5,\"w\":2},\"612\":{\"n\":8,\"w\":5},\"635\":{\"n\":6,\"w\":1},\"637\":{\"n\":7,\"w\":4},\"643\":{\"n\":18,\"w\":12},\"644\":{\"n\":7,\"w\":4},\"646\":{\"n\":8,\"w\":1},\"658\":{\"n\":8,\"w\":1},\"700\":{\"n\":9,\"w\":2},\"716\":{\"n\":9,\"w\":2},\"717\":{\"n\":4,\"w\":3},\"718\":{\"n\":5,\"w\":4},\"791\":{\"n\":6,\"w\":1},\"792\":{\"n\":7,\"w\":2},\"800\":{\"n\":8,\"w\":3},\"888\":{\"n\":1,\"w\":1},\"890\":{\"n\":9,\"w\":4},\"979\":{\"n\":6,\"w\":6}},\"coins\":1544,\"ach\":[\"first\",\"ten\",\"seen50\",\"coin\",\"gacha\",\"dragon\",\"legend\",\"mine10\",\"bigHit\",\"perfect\",\"solo\",\"bond1\",\"combo4\",\"weather\",\"mast80\",\"map1\",\"daily\",\"bond4\",\"evo1\",\"evo3\",\"bond8\",\"bond12\",\"trialup\",\"boss\"],\"evo\":{\"7\":8,\"8\":9,\"147\":148,\"148\":149,\"152\":153,\"172\":25},\"streak\":2,\"best\":3,\"daily\":\"2026-11-29\",\"shop\":[],\"games\":208,\"charm\":35,\"trials\":66,\"pity\":2,\"trialUse\":{\"7\":2,\"8\":1,\"147\":1,\"148\":1,\"152\":6,\"155\":5,\"172\":2,\"urb_id\":\"979\"},\"gachaTotal\":122,\"trialUp\":2,\"map\":{\"r\":5,\"n\":0,\"stars\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1}}}"
 let RECOVERED=false, SAVED_AT=0;
 function bakProfile(){ try{ return JSON.parse(BAK_JSON); }catch(e){ return null; } }
@@ -3260,7 +3260,7 @@ function setupHTML(){
     {k:"tower",tt:"🗼 连胜塔",dd:"第 "+(P.streak+1)+" 层 · 最高 "+(P.best||0)+" 层"},
     {k:"coop",tt:"🐉 双人打 BOSS",dd:"两人合力打一只强化传说"},
     {k:"daily",tt:"📅 每日挑战",dd:"今日："+today.n+(P.daily===todayKey()?" ✅已完成":"")},
-    {k:"rl",tt:"🌀 无尽试炼",dd:"连续闯关 · 最高 "+(P.rlBest||0)+" 层 · 每3层选刻印"},
+    {k:"rl",tt:"🌀 无尽试炼",dd:"连续闯关 · 最高 "+(P.rlBest||0)+" 层 · 每3层选刻印，对手同步成长"},
     {k:"map",tt:"🗺 冒险地图",dd:"第 "+REGIONS[Math.min(P.map.r,REGIONS.length-1)].n+" 地区 · 徽章 "+Object.keys(P.map.stars).length+"/9"}
   ];
   cards.forEach(function(c){
@@ -3278,7 +3278,7 @@ function setupHTML(){
   if(CFG.mode==="tower") tip='连胜塔：每胜一层金币与难度提升，输了连胜清零。当前第 '+(P.streak+1)+' 层。';
   if(CFG.mode==="coop") tip='双人合作：两人各 1 只精灵合力挑战强化 BOSS，它会每回合回血，注意连击与道具配合。';
   if(CFG.mode==="daily") tip='今日挑战「'+today.n+'」：'+today.d+'。通关额外 +60 金币。';
-  if(CFG.mode==="rl") tip='无尽试炼：3 只精灵连续闯关，血量保留到下一层，每过 3 层从 3 个刻印里选 1 个增益；全队倒下即结束，按层数结算金币。';
+  if(CFG.mode==="rl") tip='无尽试炼：3 只精灵连续闯关，血量保留到下一层，每过 3 层从 3 个刻印里选 1 个增益；对手会随层数平稳变强（每 5 层出精英），不会突然暴涨；全队倒下即结束，按层数结算金币。';
   h+='<div class="tip">'+tip+' 战斗中还有天气、特性、连击、道具和随机事件。</div>';
   h+='<button class="btn" onclick="startPick()">开始挑选精灵 →</button>';
   h+='</div>';
@@ -3348,7 +3348,7 @@ function startPick(){
   S={phase:"pick",mode:CFG.mode,modeLabel:mc.label,players:players,pickQ:q,pickIdx:0,teamSize:size,used:[],logs:[],turn:0,
      rules:(CFG.mode==="daily"?dailyRule():null), floor:(CFG.mode==="tower"?(P.streak+1):(CFG.mode==="rl"?1:0)), coop:CFG.mode==="coop",
      stats:{maxCombo:0,maxHit:0}};
-  if(CFG.mode==="rl"){ S.rl={floor:1,buffs:[],buffPending:false,choices:null,runCoins:0,runMast:0}; S.modeLabel="无尽试炼·第1层"; }
+  if(CFG.mode==="rl"){ S.rl={floor:1,buffs:[],buffPending:false,choices:null,runCoins:0,runMast:0}; S.modeLabel="无尽试炼"; }
   if(CFG.mode==="map"&&MAPNODE){
     S.mapRow=MAPNODE.row; S.mapType=MAPNODE.type;
     S.mapR=(MAPNODE.region!=null?MAPNODE.region:Math.min(P.map.r,REGIONS.length-1));
@@ -3365,6 +3365,7 @@ function advancePick(){
     if(!p.ai) break;
     const free=filterMons().filter(function(m){return S.used.indexOf(m.id)<0});
     if(!free.length){ S.pickIdx++; continue; }
+    if(S.mode==="rl"){ pickMon(rlPickId(S.rl.floor,S.used),"ai"); return; }
     pickMon(pickOne(free).id,"ai");
     return;
   }
@@ -3570,6 +3571,92 @@ function effOf(atkType,defTypes){
 function effLabel(e){return e===0?"无效":e>=2?"绝佳":e>1?"较好":e<1?"不佳":"一般"}
 function log(t,c){S.logs.push({t:t,c:c||""}); if(S.logs.length>400) S.logs.shift();}
 
+/* ================= 难度适配（v8.6） ================= */
+/* 设计原则：对手强度跟着玩家涨，但每只的攻/血/速都夹在玩家均值的一个窄区间里，
+   既不会一层比一层离谱到打不动，也不会变成纸老虎。 */
+function powOf(m){ return (m.max||0)*0.55+(m.atk||0)*1.25+(m.spd||0)*0.40; }
+function teamPow(t){ let s=0; (t||[]).forEach(function(m){ s+=powOf(m); }); return s; }
+function avgStat(t,k){ let s=0,n=0; (t||[]).forEach(function(m){ if(m&&typeof m[k]==="number"){ s+=m[k]; n++; } }); return n?(s/n):1; }
+function clampN(v,a,b){ return Math.max(a,Math.min(b,v)); }
+/* ratio：AI 全队总战力 / 玩家全队总战力
+   caps：每只相对玩家单只均值的上限；minc：下限 */
+function balEnemy(ratio,opt){
+  opt=opt||{};
+  const me=S.players[0], ap=S.players[1];
+  if(!me||!ap||!ap.ai||!ap.team||!me.team||!me.team.length||!ap.team.length) return;
+  const pt=me.team, eps=ap.team;
+  const pv={max:avgStat(pt,"max"),atk:avgStat(pt,"atk"),spd:avgStat(pt,"spd")};
+  const caps=opt.caps||{atk:1.15,hp:1.35,spd:1.2};
+  const minc=opt.minc||{atk:0.78,hp:0.82,spd:0.82};
+  const target=teamPow(pt)*ratio;
+  const raw=eps.map(function(m){ return {max:m.max,atk:m.atk,spd:m.spd}; });
+  function applyK(k){
+    let tot=0;
+    eps.forEach(function(m,i){
+      const r=raw[i];
+      m.max=Math.round(clampN(r.max*k, minc.hp*pv.max, caps.hp*pv.max));
+      m.atk=Math.round(clampN(r.atk*k, minc.atk*pv.atk, caps.atk*pv.atk));
+      m.spd=Math.round(clampN(r.spd*k, minc.spd*pv.spd, caps.spd*pv.spd));
+      tot+=powOf(m);
+    });
+    return tot;
+  }
+  let lo=0.30, hi=4.0;
+  for(let i=0;i<18;i++){ const mid=(lo+hi)/2; if(applyK(mid)<target) lo=mid; else hi=mid; }
+  const tot=applyK((lo+hi)/2);
+  eps.forEach(function(m){ m.hp=m.max; });
+  S.balInfo={ratio:ratio,tag:opt.tag||"",k:+(tot/teamPow(pt)).toFixed(2)};
+}
+/* 对手池：层数越高越偏向强种，早期不会一上来就撞神兽 */
+function rlBasePow(m){ return (m.hpmax||0)*0.55+(m.atk||0)*1.25+(m.spd||0)*0.40; }
+function rlPickId(f,used){
+  const arr=MONS.map(function(m){ return {id:m.id,p:rlBasePow(m)}; }).sort(function(a,b){ return a.p-b.p; });
+  const n=arr.length, k=1+f/10;
+  for(let t=0;t<14;t++){
+    const idx=Math.min(n-1,Math.floor((1-Math.pow(Math.random(),k))*n));
+    const id=arr[idx].id;
+    if(!used||used.indexOf(id)<0) return id;
+  }
+  return arr[Math.floor(Math.random()*n)].id;
+}
+/* 无尽试炼专用：对手强度只跟「层数」走，不跟玩家刻印走——
+   这样多拿刻印是实打实的优势，没拿也不会被甩开；每只之间差距也被夹住，神兽不再一枝独秀。 */
+function balRl(f){
+  const me=S.players[0], ap=S.players[1];
+  if(!me||!ap||!ap.ai||!ap.team.length) return;
+  if(!S.rl.pBase) S.rl.pBase={max:avgStat(me.team,"max"),atk:avgStat(me.team,"atk"),spd:avgStat(me.team,"spd")};
+  const pb=S.rl.pBase, elite=(f%5===0);
+  const gA=Math.min(2.90,1.00+0.028*(f-1));
+  const gH=Math.min(3.60,1.08+0.038*(f-1));
+  const gS=Math.min(1.40,1.00+0.012*(f-1));
+  let tA=pb.atk*gA, tH=pb.max*gH, tS=pb.spd*gS;
+  if(elite){ tA*=1.03; tH*=1.45; tS*=1.02; }
+  const eps=ap.team;
+  const b=eps.map(function(m){ return {max:m.max,atk:m.atk,spd:m.spd}; });
+  const bH=avgStat(eps,"max")||1, bA=avgStat(eps,"atk")||1, bS=avgStat(eps,"spd")||1;
+  const ca=avgStat(me.team,"atk"), cm=avgStat(me.team,"max"), cs=avgStat(me.team,"spd");
+  eps.forEach(function(m,i){
+    const devH=clampN(b[i].max/bH,0.88,1.20);
+    const devA=clampN(b[i].atk/bA,0.88,1.16);
+    const devS=clampN(b[i].spd/bS,0.88,1.16);
+    m.max=Math.round(Math.min(tH*devH, cm*(elite?2.4:2.2)));
+    m.atk=Math.round(Math.min(tA*devA, ca*(elite?1.20:1.35)));
+    m.spd=Math.round(Math.min(tS*devS, cs*(elite?1.15:1.25)));
+    m.hp=m.max;
+  });
+  const ra=avgStat(eps,"atk")/ca, rh=avgStat(eps,"max")/cm;
+  S.balInfo={tag:"无尽第"+f+"层",k:+((ra+rh)/2).toFixed(2),txt:(elite?"精英 · ":"")+"攻×"+ra.toFixed(2)+" 血×"+rh.toFixed(2)};
+}
+/* 对手特性随层数解锁：低层温和，高层才出现威吓/神域这类压制型 */
+function balAbil(f){
+  const pool=["结实","狙击手"];
+  if(f>=3) pool.push("厚脂肪","静电");
+  if(f>=6) pool.push("加速");
+  if(f>=9) pool.push("威吓","威吓");
+  if(f>=14) pool.push("神域");
+  if(f>=24) pool.push("神域");
+  return pickOne(pool);
+}
 function prepareBattle(){
   const rules=S.rules||{};
   // 究极觉醒：每场对局人类侧最多 1 只生效
@@ -3594,25 +3681,31 @@ function prepareBattle(){
       if(rules.spdMul){ m.spd=Math.round(m.spd*rules.spdMul); }
     });
   });
+  /* —— 难度适配：对手强度按玩家当前队伍换算，保证"跟着涨但不会悬殊" —— */
   if(S.mode==="tower"){
-    const b=1+0.09*Math.max(0,(S.floor||1)-1);
-    S.players.forEach(function(p){ if(p.ai) p.team.forEach(function(m){
-      m.max=Math.round(m.max*b); m.hp=m.max; m.atk=Math.round(m.atk*b); m.spd=Math.round(m.spd*(1+0.05*((S.floor||1)-1))); }); });
+    const f=Math.max(1,S.floor||1);
+    balEnemy(Math.min(1.35,0.92+0.015*(f-1)),{
+      caps:{atk:Math.min(1.30,0.97+0.011*(f-1)),hp:Math.min(2.10,1.10+0.025*(f-1)),spd:1.22},
+      minc:{atk:0.80,hp:0.85,spd:0.85},tag:"连胜塔第"+f+"层"});
+    S.players.forEach(function(p){ if(p.ai) p.team.forEach(function(m){ m.ability=balAbil(f); }); });
   }
   if(S.mode==="rl"){
-    const f=S.rl.floor, sc=1+0.12*(f-1);
-    S.players.forEach(function(pl){ if(pl.ai) pl.team.forEach(function(m){
-      m.max=Math.round(m.max*sc); m.hp=m.max; m.atk=Math.round(m.atk*sc); m.spd=Math.round(m.spd*(1+0.04*(f-1)));
-    }); });
+    const f=S.rl.floor, ap=S.players[1];
     if(f%5===0){
-      const ap=S.players[1], bm=ap.team[0];
-      bm.max=Math.round(bm.max*1.4); bm.hp=bm.max; bm.atk=Math.round(bm.atk*1.2); bm.boss=true; bm.ability="再生";
+      /* 精英层：一只顶一队，靠厚血+护盾+特性撑场面，攻击不会离谱 */
+      const bm=ap.team[0];
       ap.name="精英·第"+f+"层"; ap.team=[bm]; ap.keys=[bm.id]; ap.activeIdx=0; ap.out=false; ap.boss=true;
+      bm.boss=true; bm.name="精英·"+bm.name;
+      bm.ability=(f>=20?"神域":(f>=10?"威吓":"再生"));
+      bm.shield=(f>=25?3:(f>=10?2:1)); bm.enraged=false;
+      balRl(f);
+    }else{
+      balRl(f);
+      S.players.forEach(function(p){ if(p.ai) p.team.forEach(function(m){ m.ability=balAbil(f); }); });
     }
   }
   if(S.mode==="daily"&&rules.enemyBoost){
-    S.players.forEach(function(p){ if(p.ai) p.team.forEach(function(m){
-      m.max=Math.round(m.max*(1+rules.enemyBoost)); m.hp=m.max; m.atk=Math.round(m.atk*(1+rules.enemyBoost)); }); });
+    balEnemy(1+rules.enemyBoost,{caps:{atk:1.18,hp:1.45,spd:1.18},minc:{atk:0.8,hp:0.85,spd:0.85},tag:"每日任务"});
   }
   if(S.mode==="map"){
     const r=(S.mapR!=null?S.mapR:Math.min(P.map.r,REGIONS.length-1));
@@ -3621,16 +3714,19 @@ function prepareBattle(){
       const ap=S.players[1];
       ap.name="传说·"+monById(lid).name;
       ap.team=[lm]; ap.keys=[lid]; ap.activeIdx=0; ap.out=false; ap.boss=true; ap.legend=true; ap.ai=true;
+      balEnemy(1.02,{caps:{atk:1.28,hp:2.05,spd:1.22},minc:{atk:0.95,hp:1.05,spd:0.92},tag:"传说"});
     }else if(S.mapType==="boss"){
       const bm=makeRegionBoss(r);
       const ap=S.players[1];
       ap.name="地区BOSS·"+REGIONS[r].n;
       ap.team=[bm]; ap.keys=[bm.id]; ap.activeIdx=0; ap.out=false; ap.boss=true; ap.ai=true;
+      balEnemy(0.96,{caps:{atk:1.24,hp:1.95,spd:1.20},minc:{atk:0.92,hp:1.0,spd:0.9},tag:"地区BOSS"});
     }else{
-      const boost=1+0.16*r+(S.mapType==="elite"?0.15:0)+((S.mapRow||0)*0.03);
-      S.players.forEach(function(p){ if(p.ai) p.team.forEach(function(m){
-        m.max=Math.round(m.max*boost); m.hp=m.max; m.atk=Math.round(m.atk*boost); m.spd=Math.round(m.spd*(1+0.05*r));
-      }); });
+      const ratio=Math.min(1.42,1.0+0.04*r+(S.mapType==="elite"?0.06:0)+((S.mapRow||0)*0.012));
+      balEnemy(ratio,{
+        caps:{atk:Math.min(1.26,1.02+0.025*r),hp:Math.min(1.95,1.15+0.09*r),spd:1.2},
+        minc:{atk:0.8,hp:0.85,spd:0.85},tag:"冒险"});
+      S.players.forEach(function(p){ if(p.ai) p.team.forEach(function(m){ m.ability=balAbil(4+r*2); }); });
     }
   }
   if(S.coop) makeBoss();
@@ -3681,7 +3777,7 @@ function onEnter(p){
   }
 }
 function startBattle(){
-  S.phase="battle"; S.turn=0; S.logs=[]; S.lastHit=null;
+  S.phase="battle"; S.turn=0; S.logs=[]; S.lastHit=null; S.balInfo=null;
   prepareBattle();
   S.logs.push({t:"对战开始！",c:"sys"});
   if(S.mode==="map"&&S.mapType==="legend"){
@@ -4486,6 +4582,7 @@ function battleHTML(){
   }
   h+='<div class="bar"><span class="chip">第 '+S.turn+' 回合</span><span class="chip dim">'+(S.modeLabel||"对战")+(S.floor?' 第'+S.floor+'层':'')+'</span>';
   if(S.mode==="rl"&&S.rl) h+='<span class="chip gold" style="font-size:11px">🪙 过关 +'+rlFloorCoins(S.rl.floor)+'</span>';
+  if(S.balInfo&&S.balInfo.k) h+='<span class="chip" style="font-size:11px;color:#9ad7ff;border-color:#2b4c7a">⚖️ '+(S.balInfo.txt||("对手 ×"+S.balInfo.k.toFixed(2)))+'</span>';
   if(S.weather) h+='<span class="chip" style="color:'+WEATHER[S.weather.k].color+';border-color:'+WEATHER[S.weather.k].color+'55">'+WEATHER[S.weather.k].ic+S.weather.k+' '+S.weather.left+'</span>';
   if(S.bondN) h+='<span class="chip" style="color:#5ee7df;border-color:#2c5d5a">🔗羁绊 '+S.bondN+'</span>';
   h+='<button class="mini" onclick="toggleSFX()">'+(SFX?"🔊":"🔇")+'</button><button class="mini nm" onclick="quitGame()">重开</button></div>';
@@ -5422,13 +5519,13 @@ function rlNextFloor(){
   const keys=[],team=[];
   for(let i=0;i<3;i++){
     let id,tries=0;
-    do{ id=pickOne(MONS).id; tries++; }while(keys.indexOf(id)>=0&&tries<50);
+    do{ id=rlPickId(S.rl.floor,keys); tries++; }while(keys.indexOf(id)>=0&&tries<60);
     keys.push(id); team.push(makeMon(id));
   }
   ap.name="电脑"; ap.boss=false; ap.team=team; ap.keys=keys.slice(); ap.activeIdx=0; ap.out=false; ap.item=null;
   S.phase="battle"; S.turn=0; S.logs=[]; S.actions={}; S.queue=[]; S.selMove=null; S.lastHit=null;
   S.weather=null; S.killedDragon=false; S.rlEnd=null;
-  S.modeLabel="无尽试炼·第"+S.rl.floor+"层";
+  S.modeLabel="无尽试炼";
   startBattle();
 }
 function rlRestart(){ CFG.mode="rl"; CFG.names=[]; startPick(); }
