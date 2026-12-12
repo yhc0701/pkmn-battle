@@ -78,7 +78,7 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-g
 .mcard{background:linear-gradient(170deg,#16213f,#0f1730);border:1px solid #26325c;border-radius:13px;padding:7px 6px 8px;
  text-align:center;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s}
 .mcard:active{transform:scale(.95)}
-.mcard img{width:100%;max-width:68px;height:68px;image-rendering:pixelated;display:block;margin:0 auto}
+.mcard img{width:100%;max-width:68px;height:68px;image-rendering:auto;display:block;margin:0 auto}
 .mcard .nm{font-size:11.5px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcard .st{font-size:9.5px;color:#7d8cb5;margin-top:2px}
 .mcard.taken{opacity:.28;filter:grayscale(.6);pointer-events:none}
@@ -95,7 +95,7 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-g
 .mytitle{font-size:12px;color:#ffd54f;font-weight:800;margin-bottom:8px}
 .myrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
 .mycard{flex:none;width:78px;background:#131b34;border:1.5px solid #ffb347;border-radius:11px;padding:6px;text-align:center;cursor:pointer}
-.mycard img{width:56px;height:56px;image-rendering:pixelated;display:block;margin:0 auto}
+.mycard img{width:56px;height:56px;image-rendering:auto;display:block;margin:0 auto}
 .mycard .nm{font-size:11px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mycard .mt{font-size:9px;color:#ffd54f;margin-top:1px}
 .searchbar{display:flex;gap:8px;margin:8px 0}
@@ -142,7 +142,7 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-g
 .hptxt{font-size:10.5px;color:#8b9cc5;margin-top:3px;font-variant-numeric:tabular-nums}
 .pspr{width:88px;flex:none;position:relative;text-align:center}
 .pspr::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:94px;height:24px;border-radius:50%;background:radial-gradient(ellipse,rgba(94,231,223,.2),rgba(94,231,223,0) 72%);pointer-events:none}
-.pspr img{width:84px;height:84px;image-rendering:pixelated;display:block}
+.pspr img{width:84px;height:84px;image-rendering:auto;display:block}
 .dmg{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-weight:900;font-size:19px;color:#ff5252;
  text-shadow:0 2px 6px #000;animation:pop .5s ease-out}
 .dmg.crit{color:#ffd54f;font-size:23px}
@@ -258,7 +258,7 @@ h2:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-g
 .wcard.own{opacity:.72}
 .wcard .wtag{position:absolute;left:6px;top:6px;font-size:9.5px;padding:1px 5px;border-radius:7px;background:#22305a;color:#b9c8ee}
 .wcard.rare .wtag{background:#4a3812;color:#ffcf6a}
-.wcard img{width:56px;height:56px;object-fit:contain;margin:10px auto 2px;display:block;image-rendering:pixelated}
+.wcard img{width:56px;height:56px;object-fit:contain;margin:10px auto 2px;display:block;image-rendering:auto}
 .wcard .wnm{font-size:12.5px;font-weight:800;color:#e8eeff}
 .wcard .wty{margin:3px 0 6px}
 .wcard .wrate{font-size:10.5px;color:#8fa2cc}
@@ -395,7 +395,7 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
 @keyframes legMon{0%{opacity:0;transform:translate(-50%,40%) scale(.4)}26%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}40%{transform:translate(-50%,-50%) scale(1)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 .legin .lmon{position:absolute;left:50%;top:44%;width:260px;height:260px;transform:translate(-50%,-50%);
  animation:legMon 1.6s cubic-bezier(.2,.9,.2,1) both;filter:drop-shadow(0 0 28px rgba(255,206,110,.85))}
-.legin .lmon img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.legin .lmon img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
 @keyframes legRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}30%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
 .legin .lring{position:absolute;left:50%;top:46%;width:300px;height:120px;border-radius:50%;border:2px solid rgba(255,220,140,.85);
  box-shadow:0 0 30px rgba(255,200,90,.6);transform:translate(-50%,-50%);animation:legRing 1.8s .2s ease-out 2 both}
@@ -446,7 +446,7 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
 @keyframes duoIn{from{opacity:0;transform:translate(18%,-50%) scale(.7)}to{opacity:1;transform:translate(0,-50%) scale(1)}}
 .ultov.link .ultcg{filter:saturate(1.18) brightness(1.06)}
 .ultov.link .utag{color:#ffd76a;text-shadow:0 0 14px rgba(255,150,40,.8)}
-.ultov .ultmon img{width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;image-rendering:-webkit-optimize-contrast;image-rendering:pixelated;
+.ultov .ultmon img{width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;image-rendering:-webkit-optimize-contrast;image-rendering:auto;
  animation:ultMonIn 1.5s .12s both;filter:drop-shadow(0 0 22px var(--c))}
 @keyframes uWho{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
 @keyframes uMv{0%{opacity:0;transform:scale(.55) translateY(12px)}55%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
@@ -641,7 +641,7 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
 .vs .vswrap{width:100%;max-width:520px;padding:0 12px}
 .vs .vsrow{display:flex;align-items:center;justify-content:center;gap:6px}
 .vs .vsm{flex:1;text-align:center;animation:slideIn .5s both}
-.vs .vsm img{width:150px;height:150px;image-rendering:pixelated;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.vs .vsm img{width:150px;height:150px;image-rendering:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
 .vs .vsm .vn{font-size:14px;font-weight:800;margin-top:6px}
 .vs .vsnote{text-align:center;margin-top:30px;font-size:14px;color:#9fb6d8;letter-spacing:3px;animation:pulse 1.3s infinite}
 .vs .vsbadge{font-size:38px;font-weight:900;color:#ffd54f;animation:pulse 1s infinite;flex:none}
@@ -661,7 +661,7 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
 .gback{transform:rotateY(180deg);background:linear-gradient(160deg,#1c2a52,#0e1730);border:1.5px solid #3f5a9e;padding:4px}
 .gback.mon{border-color:#ffb347;box-shadow:0 0 0 1px rgba(255,179,71,.25) inset}
 .gback{padding:3px 2px;justify-content:center;gap:1px}
-.gback img{width:100%;max-width:40px;max-height:40px;object-fit:contain;image-rendering:pixelated;flex:none}
+.gback img{width:100%;max-width:40px;max-height:40px;object-fit:contain;image-rendering:auto;flex:none}
 .gback .gn{font-size:8.5px;font-weight:800;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 1px}
 .gback .gt{font-size:7.5px;color:#9fb6d8;line-height:1.1}
 .gback .gi{font-size:20px}
@@ -715,7 +715,7 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
 .bondrow.on .bd{color:#8fe0d8}
 .bondmems{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
 .bondmem{width:44px;text-align:center}
-.bondmem img{width:36px;height:36px;image-rendering:pixelated;display:block;margin:0 auto;opacity:.3;filter:grayscale(1)}
+.bondmem img{width:36px;height:36px;image-rendering:auto;display:block;margin:0 auto;opacity:.3;filter:grayscale(1)}
 .bondmem.ok img{opacity:1;filter:none}
 .bondmem .mm{font-size:8px;color:#8494bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bondmem.ok .mm{color:#dbe6ff}
@@ -763,6 +763,42 @@ h2:before{background:linear-gradient(180deg,#ffd54f,#ff7043);box-shadow:0 0 10px
 .blbar i{display:block;height:100%;width:40%;border-radius:4px;background:linear-gradient(90deg,#5eb6ff,#bfe6ff);animation:blRun 1.1s ease-in-out infinite alternate}
 @keyframes blPulse{from{transform:scale(1)}to{transform:scale(1.04)}}
 @keyframes blRun{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+
+/* ===== v8.7 图鉴 CG 详情 ===== */
+#dexov{position:fixed;inset:0;z-index:120;background:#05070f;overflow:hidden;animation:dexFade .35s ease both}
+@keyframes dexFade{from{opacity:0}to{opacity:1}}
+#dexov .dbg{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(16px) saturate(1.35) brightness(.85);opacity:.75;transform:scale(1.12);animation:dbgZoom 9s ease-out both}
+@keyframes dbgZoom{from{transform:scale(1.02)}to{transform:scale(1.22)}}
+#dexov .dveil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.10),transparent 58%),linear-gradient(180deg,rgba(4,6,14,.35),rgba(4,6,14,.92))}
+#dexov .drays{position:absolute;left:50%;top:34%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
+background:conic-gradient(from 0deg,rgba(255,255,255,.10) 0 3deg,transparent 3deg 22deg,rgba(255,255,255,.07) 22deg 25deg,transparent 25deg 44deg);animation:drays 26s linear infinite;opacity:.55;mix-blend-mode:screen}
+@keyframes drays{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#dexov .dring{position:absolute;left:50%;top:34%;width:56vmin;height:56vmin;margin:-28vmin 0 0 -28vmin;border-radius:50%;
+border:2px solid rgba(255,255,255,.20);box-shadow:0 0 80px rgba(120,200,255,.35) inset,0 0 60px rgba(120,200,255,.25);animation:dring 3.4s ease-out infinite}
+@keyframes dring{0%{transform:scale(.72);opacity:.85}100%{transform:scale(1.35);opacity:0}}
+#dexov .dmon{position:absolute;left:50%;top:34%;width:min(74vw,330px);height:min(74vw,330px);margin:calc(-1 * min(37vw,165px)) 0 0 calc(-1 * min(37vw,165px));
+display:flex;align-items:center;justify-content:center;animation:dmonIn 1.0s cubic-bezier(.16,.9,.3,1.02) both}
+@keyframes dmonIn{0%{transform:scale(.45) rotate(-9deg);opacity:0;filter:brightness(2.4) blur(6px)}55%{transform:scale(1.06) rotate(2deg);opacity:1;filter:brightness(1.15) blur(0)}100%{transform:scale(1) rotate(0)}}
+#dexov .dmon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.65)) drop-shadow(0 0 26px var(--glow,#6fd7ff));animation:dfloat 3.6s ease-in-out infinite}
+@keyframes dfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#dexov .dflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 34%,#fff,transparent 55%);opacity:0;animation:dflash .9s ease-out both}
+@keyframes dflash{0%{opacity:.85}100%{opacity:0}}
+#dexov .dspark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px var(--sc,#8fe3ff);opacity:0;animation:dspark 2.4s ease-out infinite}
+@keyframes dspark{0%{opacity:0;transform:translateY(30px) scale(.4)}30%{opacity:.95}70%{opacity:.5}100%{opacity:0;transform:translateY(-120px) scale(.2)}}
+#dexov .dbody{position:absolute;left:0;right:0;bottom:0;top:44%;overflow-y:auto;padding:14px 16px 30px;
+background:linear-gradient(180deg,rgba(9,14,28,0),rgba(9,14,28,.86) 14%,rgba(9,14,28,.97));animation:dbody 1.15s ease .15s both}
+@keyframes dbody{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#dexov .dname{font-size:26px;font-weight:900;letter-spacing:1px;line-height:1.1}
+#dexov .dno{font-size:12px;color:#8ba0c9;letter-spacing:2px}
+#dexov .drow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+#dexov .dstat{display:grid;grid-template-columns:44px 1fr 34px;gap:6px 8px;align-items:center;font-size:11.5px;color:#a9badd;margin-top:6px}
+#dexov .dbar{height:7px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden}
+#dexov .dbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#5ee7df,#7b5cff);animation:dbar .9s ease .25s both}
+@keyframes dbar{from{width:0}}
+#dexov .dmv{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+#dexov .dmv div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:8px 9px;font-size:11.5px}
+#dexov .dttl{font-size:11px;color:#7f93bd;letter-spacing:2px;margin:14px 0 4px}
+#dexov .dbtn{position:absolute;top:12px;right:14px;background:rgba(10,16,32,.72);border:1px solid rgba(255,255,255,.18);color:#dfe9ff;border-radius:12px;padding:8px 14px;font-size:13px;z-index:3}
 </style>
 </head>
 <body>
@@ -2904,7 +2940,7 @@ function monById(id){ return MONS.find(function(m){return m.id===id}) }
 /* ================= 档案（持久化） ================= */
 const PK="pkmn_profile_v3", PKB="pkmn_profile_v3_bak", UNLOCK=50;
 const BAK_TAG="2026-11-30-r5";
-const VER="v8.6", VERDATE="2026-12-01", VERNOTE="数值平衡：对手按层数温和成长，攻/血差距收窄；高层才出神兽；战斗顶栏显示对手倍率";
+const VER="v8.7", VERDATE="2026-12-01", VERNOTE="高清立绘+图鉴CG详情+云同步：512/475px 立绘不再糊，点任意精灵有入场CG与六维招式，GitHub 账号一键跨设备同步";
 var BAK_JSON="{\"mastery\":{\"1\":52,\"2\":53,\"3\":64,\"4\":55,\"5\":56,\"6\":57,\"7\":60,\"8\":61,\"9\":66,\"21\":51,\"25\":55,\"26\":59,\"93\":51,\"103\":51,\"131\":58,\"133\":51,\"134\":52,\"135\":53,\"136\":54,\"143\":57,\"144\":59,\"145\":51,\"146\":52,\"147\":61,\"148\":66,\"149\":56,\"150\":57,\"151\":63,\"152\":61,\"153\":51,\"155\":51,\"172\":65,\"188\":51,\"191\":51,\"196\":55,\"197\":56,\"198\":51,\"201\":51,\"207\":51,\"215\":51,\"240\":51,\"243\":53,\"244\":54,\"245\":55,\"248\":51,\"249\":66,\"250\":57,\"251\":58,\"265\":51,\"276\":51,\"316\":51,\"329\":51,\"347\":51,\"357\":51,\"360\":51,\"365\":51,\"368\":51,\"373\":54,\"374\":51,\"376\":55,\"382\":64,\"383\":51,\"384\":52,\"392\":55,\"398\":56,\"409\":51,\"445\":52,\"448\":56,\"461\":57,\"468\":54,\"469\":51,\"483\":53,\"484\":54,\"486\":51,\"487\":201,\"493\":55,\"503\":51,\"530\":58,\"552\":51,\"566\":51,\"585\":51,\"589\":51,\"591\":51,\"599\":51,\"601\":51,\"604\":51,\"612\":79,\"620\":51,\"622\":51,\"635\":53,\"637\":51,\"640\":51,\"643\":161,\"644\":57,\"646\":58,\"658\":52,\"678\":51,\"679\":51,\"700\":53,\"713\":51,\"716\":59,\"717\":51,\"718\":52,\"788\":51,\"791\":53,\"792\":54,\"800\":55,\"817\":51,\"829\":51,\"840\":51,\"845\":51,\"849\":51,\"863\":51,\"864\":51,\"888\":10,\"890\":56,\"898\":51,\"924\":51,\"936\":51,\"948\":51,\"979\":60,\"980\":51,\"1021\":51},\"seen\":{\"1\":{\"n\":5,\"w\":2},\"2\":{\"n\":6,\"w\":3},\"3\":{\"n\":8,\"w\":5},\"4\":{\"n\":8,\"w\":1},\"5\":{\"n\":9,\"w\":2},\"6\":{\"n\":4,\"w\":3},\"7\":{\"n\":7,\"w\":5},\"8\":{\"n\":1,\"w\":1},\"9\":{\"n\":2,\"w\":1},\"25\":{\"n\":5,\"w\":4},\"26\":{\"n\":6,\"w\":1},\"131\":{\"n\":8,\"w\":1},\"133\":{\"n\":7,\"w\":2},\"134\":{\"n\":8,\"w\":3},\"135\":{\"n\":9,\"w\":4},\"136\":{\"n\":4,\"w\":1},\"143\":{\"n\":7,\"w\":4},\"144\":{\"n\":9,\"w\":4},\"145\":{\"n\":4,\"w\":1},\"146\":{\"n\":5,\"w\":2},\"147\":{\"n\":1,\"w\":1},\"148\":{\"n\":3,\"w\":2},\"149\":{\"n\":10,\"w\":2},\"150\":{\"n\":7,\"w\":2},\"151\":{\"n\":9,\"w\":3},\"152\":{\"n\":6,\"w\":4},\"155\":{\"n\":5,\"w\":3},\"172\":{\"n\":7,\"w\":6},\"196\":{\"n\":5,\"w\":2},\"197\":{\"n\":6,\"w\":3},\"243\":{\"n\":6,\"w\":3},\"244\":{\"n\":7,\"w\":4},\"245\":{\"n\":8,\"w\":1},\"248\":{\"n\":4,\"w\":3},\"249\":{\"n\":10,\"w\":3},\"250\":{\"n\":4,\"w\":3},\"251\":{\"n\":5,\"w\":4},\"373\":{\"n\":7,\"w\":2},\"376\":{\"n\":8,\"w\":3},\"382\":{\"n\":7,\"w\":1},\"383\":{\"n\":7,\"w\":2},\"384\":{\"n\":8,\"w\":3},\"392\":{\"n\":5,\"w\":4},\"398\":{\"n\":6,\"w\":1},\"445\":{\"n\":5,\"w\":4},\"448\":{\"n\":9,\"w\":4},\"461\":{\"n\":4,\"w\":1},\"468\":{\"n\":4,\"w\":3},\"483\":{\"n\":9,\"w\":4},\"484\":{\"n\":4,\"w\":1},\"487\":{\"n\":21,\"w\":14},\"493\":{\"n\":5,\"w\":2},\"530\":{\"n\":5,\"w\":2},\"612\":{\"n\":8,\"w\":5},\"635\":{\"n\":6,\"w\":1},\"637\":{\"n\":7,\"w\":4},\"643\":{\"n\":18,\"w\":12},\"644\":{\"n\":7,\"w\":4},\"646\":{\"n\":8,\"w\":1},\"658\":{\"n\":8,\"w\":1},\"700\":{\"n\":9,\"w\":2},\"716\":{\"n\":9,\"w\":2},\"717\":{\"n\":4,\"w\":3},\"718\":{\"n\":5,\"w\":4},\"791\":{\"n\":6,\"w\":1},\"792\":{\"n\":7,\"w\":2},\"800\":{\"n\":8,\"w\":3},\"888\":{\"n\":1,\"w\":1},\"890\":{\"n\":9,\"w\":4},\"979\":{\"n\":6,\"w\":6}},\"coins\":1544,\"ach\":[\"first\",\"ten\",\"seen50\",\"coin\",\"gacha\",\"dragon\",\"legend\",\"mine10\",\"bigHit\",\"perfect\",\"solo\",\"bond1\",\"combo4\",\"weather\",\"mast80\",\"map1\",\"daily\",\"bond4\",\"evo1\",\"evo3\",\"bond8\",\"bond12\",\"trialup\",\"boss\"],\"evo\":{\"7\":8,\"8\":9,\"147\":148,\"148\":149,\"152\":153,\"172\":25},\"streak\":2,\"best\":3,\"daily\":\"2026-11-29\",\"shop\":[],\"games\":208,\"charm\":35,\"trials\":66,\"pity\":2,\"trialUse\":{\"7\":2,\"8\":1,\"147\":1,\"148\":1,\"152\":6,\"155\":5,\"172\":2,\"urb_id\":\"979\"},\"gachaTotal\":122,\"trialUp\":2,\"map\":{\"r\":5,\"n\":0,\"stars\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1}}}"
 let RECOVERED=false, SAVED_AT=0;
 function bakProfile(){ try{ return JSON.parse(BAK_JSON); }catch(e){ return null; } }
@@ -2965,6 +3001,7 @@ function saveP(){
     localStorage.setItem(PK,js);
     snapRotate(js);
     P._ts=Date.now();
+    if(typeof CLOUD!=="undefined"&&CLOUD) cloudAutoPush();
   }catch(e){}
 }
 /* 轮转快照：保留最近 6 份不同状态，防止一次误覆盖就把进度彻底覆盖掉 */
@@ -3313,6 +3350,20 @@ function onSearch(v){
   if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length);}catch(e){}}
 }
 function curPick(){ if(!S||S.phase!=="pick"||S.pickIdx>=S.pickQ.length) return null; return S.pickQ[S.pickIdx]; }
+/* ===== v8.7 高清立绘（外链 512/475px，失败自动回落内嵌 96px） ===== */
+const ART_CDN="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/";
+const HOME_CDN="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/home/";
+const ART_RAW="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
+const HOME_RAW="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/";
+function imgFB(id,rawBase){
+  return "if(!this.dataset.f){this.dataset.f=1;this.src='"+rawBase+id+".png'}else{this.onerror=null;this.src=SPR["+id+"]||''}";
+}
+function artImg(id,cls,sty){
+  return '<img class="'+(cls||"")+'"'+(sty?(' style="'+sty+'"'):'')+' loading="lazy" decoding="async" src="'+ART_CDN+id+'.png" onerror="'+imgFB(id,ART_RAW)+'">';
+}
+function homeImg(id,cls,sty){
+  return '<img class="'+(cls||"")+'"'+(sty?(' style="'+sty+'"'):'')+' loading="lazy" decoding="async" src="'+HOME_CDN+id+'.png" onerror="'+imgFB(id,HOME_RAW)+'">';
+}
 function makeMon(key){
   const base=monById(key);
   const nat=pickNature(), shiny=Math.random()<SHINY_RATE;
@@ -3458,7 +3509,7 @@ function pickHTML(){
     h+='<div class="mylist"><div class="mytitle">⭐ 我的精灵 · 可直接指定出战</div><div class="myrow">';
     mine.forEach(function(m){
       const taken=S.used.indexOf(m.id)>=0;
-      h+='<div class="mycard" style="'+(taken?'opacity:.35;pointer-events:none':'')+'" onclick="tapMon('+m.id+')"><img src="'+(SPR[m.id]||"")+'"><div class="nm">'+m.name+'</div><div class="mt">熟练度 '+mastOf(m.id)+'</div></div>';
+      h+='<div class="mycard" style="'+(taken?'opacity:.35;pointer-events:none':'')+'" onclick="tapMon('+m.id+')">'+homeImg(m.id)+'<div class="nm">'+m.name+'</div><div class="mt">熟练度 '+mastOf(m.id)+'</div></div>';
     });
     h+='</div></div>';
   }else{
@@ -3484,7 +3535,7 @@ h+='<div class="trow"><button class="tchip2 '+(PF.type==="全部"?"on":"")+'" on
     if(own) h+='<div class="star">⭐</div>';
     else if(PF.trial) h+='<div class="star">🎫</div>';
     h+='<div class="dexno">#'+pad3(m.id)+'</div>';
-    h+='<img src="'+(SPR[m.id]||"")+'" alt="'+m.name+'">';
+    h+=artImg(m.id,"","max-width:150px");
     h+='<div class="nm">'+m.name+'</div>';
     h+='<div class="typebar">'+m.ty.map(chip).join("")+'</div>';
     h+='<div class="st">HP '+m.hpmax+' · 速 '+m.spd+'</div>';
@@ -4552,7 +4603,7 @@ function battleHTML(){
     const lid=S.legin.id;
     let sp="";
     for(let i=0;i<12;i++) sp+='<i class="lspark" style="left:'+(6+i*7.7).toFixed(1)+'%;top:'+(48+(i%4)*12)+'%;animation-delay:'+(i*0.26).toFixed(2)+'s"></i>';
-    h+='<div class="legin"><img class="lcbg" src="'+CG.legend+'" alt=""><div class="lveil"></div><div class="lrays"></div><div class="lring"></div><div class="lmon"><img src="'+(SPR[lid]||"")+'"></div>'+sp;
+    h+='<div class="legin"><img class="lcbg" src="'+CG.legend+'" alt=""><div class="lveil"></div><div class="lrays"></div><div class="lring"></div><div class="lmon">'+artImg(lid)+'</div>'+sp;
     h+='<div class="ltext"><div class="l1">传 说 降 临</div><div class="l2">'+esc(monById(lid).name)+'</div><div class="l3">★ 神 兽 特 殊 事 件 ★</div></div></div>';
   }
   if(S.intro){
@@ -4564,12 +4615,12 @@ function battleHTML(){
     if(bossP) h+='<div class="bossflag">🔥 地区 BOSS 来袭 🔥</div>';
     h+='<div class="stage">';
     h+='<div class="chibiwrap l"><span class="wdisc"></span>';
-    if(ma) h+='<img src="'+(SPR[ma.id]||"")+'">';
+    if(ma) h+=homeImg(ma.id);
     h+='<div class="nmline" style="color:'+PCOLOR[0]+'">'+esc(pa.name)+' · '+(ma?ma.name:"")+'</div></div>';
     h+='<div class="core"><i></i><b>VS</b></div>';
     h+='<div class="chibiwrap r"><span class="wdisc"></span>';
-    if(bm) h+='<img src="'+(SPR[bm.id]||"")+'" style="width:160px;height:160px">';
-    else if(mb) h+='<img src="'+(SPR[mb.id]||"")+'">';
+    if(bm) h+=homeImg(bm.id,"","width:160px;height:160px");
+    else if(mb) h+=homeImg(mb.id);
     h+='<div class="nmline" style="color:#ff8b8b">'+esc(pb.name)+' · '+(bm?bm.name:(mb?mb.name:""))+'</div></div>';
     h+='</div>';
     if(S.bondN){
@@ -4778,7 +4829,7 @@ function bookDex(){
     const seen=P.seen[m.id];
     h+='<div class="mcard" style="'+(seen?"":"opacity:.42;filter:grayscale(.7)")+'" onclick="openDetail('+m.id+')">';
     h+='<div class="dexno">#'+pad3(m.id)+'</div>';
-    h+='<img src="'+(SPR[m.id]||"")+'" alt="'+m.name+'">';
+    h+=homeImg(m.id);
     h+='<div class="nm">'+(seen?m.name:"？？？")+'</div>';
     h+='<div class="typebar">'+(seen?m.ty.map(chip).join(""):'<span class="t" style="background:#2a3350">未知</span>')+'</div>';
     h+='<div class="mastxt'+(isPersonal(m.id)?" own":"")+'">'+(isPersonal(m.id)?"⭐":(seen?("打过 "+seen.n+" 场 · 胜 "+seen.w):"未点亮"))+'</div>';
@@ -4799,7 +4850,7 @@ function bookMine(){
     const mega=!!P.mega[m.id];
     h+='<div class="mcard owned" onclick="openDetail('+m.id+')">';
     h+='<div class="star">'+(mega?"⚡":"⭐")+'</div>';
-    h+='<img src="'+(SPR[m.id]||"")+'" alt="'+m.name+'">';
+    h+=homeImg(m.id);
     h+='<div class="nm">'+m.name+'</div>';
     h+='<div class="typebar">'+m.ty.map(chip).join("")+'</div>';
     h+='<div class="mastxt own">熟练度 '+mastOf(m.id)+'</div>';
@@ -5150,27 +5201,79 @@ function bookGacha(){
   return h;
 }
 /* ================= 精灵详情 / 熟练度符 ================= */
+/* ===== v8.7 图鉴 · 全屏 CG 详情 ===== */
+const TYEN={"一般":"normal","火":"fire","水":"water","草":"grass","电":"electric","冰":"ice","格斗":"fighting","毒":"poison","地面":"ground","飞行":"flying","超能":"psychic","虫":"bug","岩":"rock","幽灵":"ghost","龙":"dragon","恶":"dark","钢":"steel","妖精":"fairy"};
+const DEXCACHE={};
+function genOf(id){ for(let i=0;i<GENS.length;i++){ if(id>=GENS[i][0]&&id<=GENS[i][1]) return i+1; } return 1; }
+function hashId(n){ n=(n*2654435761)%4294967296; n^=n>>>13; return n>>>0; }
+function natureOf(id){ const n=NATURES[hashId(id)%NATURES.length]; const up={atk:"攻击",max:"体力",spd:"速度"}; let t=n[0]; if(n[1]) t+="（"+up[n[1]]+"↑ "+up[n[2]]+"↓）"; else t+="（无修正）"; return t; }
+function typeArt(tys){ const k=TYEN[tys[0]]; return (typeof UCG!=="undefined"&&UCG[k])?UCG[k]:""; }
+function typeGlow(tys){ return (TC&&TC[tys[0]])||"#6fd7ff"; }
+function statBars(st){
+  const rows=[["体力","hp"],["攻击","attack"],["防御","defense"],["特攻","sp_atk"],["特防","sp_def"],["速度","speed"]];
+  return rows.map(function(r){
+    const v=st[r[1]]||0, pc=Math.min(100,Math.round(v/180*100));
+    return '<div>'+r[0]+'</div><div class="dbar"><i style="width:'+pc+'%"></i></div><div style="text-align:right;color:#dfe9ff">'+v+'</div>';
+  }).join("");
+}
+function fallbackStat(id){
+  const m=monById(id)||{hpmax:80,atk:80,spd:80};
+  const b=hashId(id);
+  return {hp:m.hpmax, attack:m.atk, defense:45+(b%70), sp_atk:45+((b>>5)%80), sp_def:45+((b>>9)%70), speed:m.spd};
+}
+function dexStat(id,cb){
+  if(DEXCACHE[id]) return cb(DEXCACHE[id]);
+  const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+  const timer=setTimeout(function(){ try{ctl&&ctl.abort()}catch(e){} },4500);
+  fetch("https://pokeapi.co/api/v2/pokemon/"+id,ctl?{signal:ctl.signal}:{}).then(function(r){ return r.json(); }).then(function(d){
+    clearTimeout(timer);
+    const st={}, ab=[];
+    (d.stats||[]).forEach(function(x){ st[x.stat.name]=x.base_stat; });
+    (d.abilities||[]).forEach(function(x){ if(x.ability&&x.ability.name) ab.push(x.ability.name); });
+    const o={st:{hp:st.hp||0,attack:st.attack||0,defense:st.defense||0,sp_atk:st["special-attack"]||0,sp_def:st["special-defense"]||0,speed:st.speed||0},ab:ab};
+    DEXCACHE[id]=o; cb(o);
+  }).catch(function(){ clearTimeout(timer); DEXCACHE[id]={st:fallbackStat(id),ab:[]}; cb(DEXCACHE[id]); });
+}
 function openDetail(id){
   const m=monById(id); if(!m) return;
-  const seen=P.seen[id], t=P.trialUse[id]||0, mast=mastOf(id), own=isPersonal(id);
+  const seen=P.seen[id], mast=mastOf(id), own=isPersonal(id), t=P.trialUse[id]||0;
+  const glow=typeGlow(m.ty), bg=typeArt(m.ty);
+  closeDetail();
   const ov=document.createElement("div");
-  ov.className="overlay"; ov.id="detailov";
-  let h='<div class="panel" style="text-align:left;max-width:340px">';
-  h+='<div style="display:flex;gap:12px;align-items:center">';
-  h+='<img src="'+(SPR[id]||"")+'" style="width:86px;height:86px;image-rendering:pixelated">';
-  h+='<div style="flex:1;min-width:0"><div style="font-size:19px;font-weight:900">'+m.name+' <span style="font-size:11px;color:#7d8cb5">#'+pad3(id)+'</span></div>';
-  h+='<div style="margin:5px 0">'+m.ty.map(chip).join("")+'</div>';
-  h+='<div style="font-size:11.5px;color:#9fb6d8">HP '+m.hpmax+' · 攻 '+m.atk+' · 速 '+m.spd+'</div></div></div>';
-  h+='<div class="mast" style="margin:14px 0 4px"><i style="width:'+Math.min(100,mast/(UNLOCK+1)*100)+'%"></i></div>';
-  h+='<div style="font-size:12px;color:'+(own?"#ffd54f":"#9fb6d8")+'">熟练度 '+mast+(own?" ⭐ 我的精灵":" / "+(UNLOCK+1)+" 解锁")+'</div>';
-  if(t) h+='<div style="font-size:11px;color:#a0e57b;margin-top:4px">🎫 体验进度 '+t+'/5（再体验 '+Math.max(0,5-t)+' 局转正）</div>';
-  if(seen) h+='<div style="font-size:11px;color:#7d8cb5;margin-top:3px">登场 '+seen.n+' 场 · 胜 '+seen.w+'</div>';
-  h+='<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">';
-  if(P.charm>0&&!own) h+='<button class="btn" style="flex:1 1 100%;padding:11px;font-size:13px;background:linear-gradient(135deg,#7b5cff,#5ee7df)" onclick="useCharm('+id+')">🔮 用熟练度符 +25（剩 '+P.charm+'）</button>';
-  h+='<button class="btn ghost" style="flex:1 1 100%;padding:11px;font-size:13px" onclick="closeDetail()">关闭</button>';
-  h+='</div></div>';
-  ov.innerHTML=h;
+  ov.id="dexov";
+  const sparks=[0,1,2,3,4,5].map(function(i){
+    const x=18+((hashId(id+i*7)%64)); const y=20+((hashId(id+i*13)%40));
+    return '<span class="dspark" style="left:'+x+'%;top:'+y+'%;--sc:'+glow+';animation-delay:'+(i*0.34).toFixed(2)+'s"></span>';
+  }).join("");
+  let hh='';
+  hh+='<button class="dbtn" onclick="closeDetail()">✕ 关闭</button>';
+  if(bg) hh+='<div class="dbg" style="background-image:url('+"'"+bg+"'"+')"></div>';
+  hh+='<div class="dveil"></div><div class="drays"></div><div class="dring"></div>';
+  hh+='<div class="dmon" style="--glow:'+glow+'">'+artImg(id)+'</div>';
+  hh+='<div class="dflash"></div>'+sparks;
+  hh+='<div class="dbody" id="dbody">';
+  hh+='<div class="dno">NO.'+pad3(id)+' · 第 '+genOf(id)+' 世代</div>';
+  hh+='<div class="dname">'+m.name+'</div>';
+  hh+='<div class="drow">'+m.ty.map(chip).join("")+(own?'<span class="chip gold" style="font-size:11px">⭐ 我的精灵</span>':'')+(seen?'<span class="chip dim" style="font-size:11px">登场 '+seen.n+' 场 · 胜 '+seen.w+'</span>':'')+'</div>';
+  hh+='<div class="dttl">六 维</div><div class="dstat" id="dstat">'+statBars(fallbackStat(id))+'</div>';
+  hh+='<div class="dttl">性 格 · 特 性</div>';
+  hh+='<div style="font-size:12.5px;color:#cfe0ff;line-height:1.8">性格：'+natureOf(id)+'<br>特性：<span id="dabil">登场随机 · '+ABIL_KEYS.join(" / ")+'</span></div>';
+  hh+='<div class="dttl">招 式</div><div class="dmv">'+buildMoves(id,m.ty).slice(0,4).map(function(x){
+    return '<div><b>'+x.n+'</b><div style="color:#8fa2c8;font-size:11px;margin-top:2px">'+x.t+' · 威力 '+(x.p||"—")+' · 命中 '+(x.acc||"—")+'</div></div>';
+  }).join("")+'</div>';
+  hh+='<div class="dttl">培 养</div>';
+  hh+='<div class="mast" style="margin:2px 0 4px"><i style="width:'+Math.min(100,mast/(UNLOCK+1)*100)+'%"></i></div>';
+  hh+='<div style="font-size:12px;color:'+(own?"#ffd54f":"#9fb6d8")+'">熟练度 '+mast+(own?" ⭐ 已解锁":" / "+(UNLOCK+1)+" 解锁")+(t?(' · 🎫 体验 '+t+'/5'):"")+'</div>';
+  if(P.charm>0&&!own) hh+='<button class="btn" style="width:100%;padding:11px;font-size:13px;margin-top:12px;background:linear-gradient(135deg,#7b5cff,#5ee7df)" onclick="useCharm('+id+')">🔮 用熟练度符 +25（剩 '+P.charm+'）</button>';
+  hh+='<button class="btn ghost" style="width:100%;padding:11px;font-size:13px;margin-top:8px" onclick="closeDetail()">关闭</button>';
+  hh+='<div style="height:14px"></div></div>';
+  ov.innerHTML=hh;
   document.body.appendChild(ov);
+  if(typeof sfx==="function") sfx("ult");
+  dexStat(id,function(o){
+    const stEl=document.getElementById("dstat"); if(stEl) stEl.innerHTML=statBars(o.st);
+    /* 特性保持游戏内中文池，不用英文原名 */
+  });
 }
 function closeDetail(){ const el=document.getElementById("detailov"); if(el&&el.parentNode) el.parentNode.removeChild(el); }
 function useCharm(id){
@@ -5245,6 +5348,12 @@ function scanRestore(){
   closeSave();
 }
 function closeSave(){ const el=document.getElementById("saveov"); if(el&&el.parentNode) el.parentNode.removeChild(el); }
+let _cpT=0;
+function cloudAutoPush(){
+  if(!CLOUD.token||CLOUD.auto===false) return;
+  const now=Date.now(); if(now-_cpT<45000) return; _cpT=now;
+  setTimeout(function(){ cloudPush(true); },6000);
+}
 
 /* ================= 存档合并 ================= */
 function mergeVal(a,b){
@@ -5453,13 +5562,112 @@ function openSave(){
   h+='<button class="btn ghost" style="flex:1;padding:11px;font-size:13px" onclick="scanRestore()">扫描本机找回</button></div>';
   h+='<button class="btn" style="width:100%;padding:11px;font-size:13px;margin-top:10px;background:linear-gradient(135deg,#5ee7df,#7b5cff)" onclick="openRadar()">📡 存档雷达（扫描本机所有存档）</button>';
   h+='<div style="height:1px;background:#26325c;margin:14px 0"></div>';
-  h+='<div style="font-size:12px;color:#a0e57b;margin-bottom:5px">③ 两份存档合并取优</div>';
+  h+='<div id="cloudbox">'+cloudHTML()+'</div>';
+  h+='<div style="height:1px;background:#26325c;margin:14px 0"></div>';
+  h+='<div style="font-size:12px;color:#a0e57b;margin-bottom:5px">④ 两份存档合并取优</div>';
   h+='<div style="font-size:11px;color:#7d8cb5;margin-bottom:8px;line-height:1.6">换过链接或设备时可能有两份存档，合并后熟练度/金币/图鉴/成就取两边更高值，不丢数据。</div>';
   h+='<button class="btn ghost" style="width:100%;padding:11px;font-size:13px;margin-bottom:10px" onclick="openMerge()">🧬 合并另一份存档</button>';
   h+='<button class="btn ghost" style="width:100%;padding:11px;font-size:13px" onclick="closeSave()">关闭</button>';
   h+='</div>';
   ov.innerHTML=h;
   document.body.appendChild(ov);
+}
+/* ================= v8.7 云同步（GitHub Gist） ================= */
+const CLK="pkmn_cloud_v1", GF="pkmn-save.json";
+var CLOUD={token:"",gist:"",auto:true,ts:0,last:"",err:"",busy:false};
+try{ CLOUD=Object.assign(CLOUD,JSON.parse(localStorage.getItem(CLK)||"{}")); }catch(e){}
+function cloudCfg(){ try{ localStorage.setItem(CLK,JSON.stringify(CLOUD)); }catch(e){} }
+function cloudHead(){ return {Authorization:"Bearer "+CLOUD.token,Accept:"application/vnd.github+json","Content-Type":"application/json"}; }
+function cloudStatus(){
+  if(!CLOUD.token) return "未连接";
+  if(CLOUD.busy) return "同步中…";
+  if(CLOUD.err) return "⚠️ "+CLOUD.err;
+  return (CLOUD.last||"已连接（尚未上传）")+(CLOUD.gist?(" · 备份 ID "+CLOUD.gist.slice(0,8)):"");
+}
+function cloudPush(silent){
+  if(!CLOUD.token){ if(!silent) toast("请先填入 GitHub Token"); return Promise.reject("no token"); }
+  if(CLOUD.busy) return Promise.resolve();
+  CLOUD.busy=true; cloudCfg();
+  const body={description:"宝可梦对战 存档（自动同步）",files:{}};
+  body.files[GF]={content:JSON.stringify({ts:Date.now(),ver:VER,name:"爸爸的存档",save:P})};
+  if(!CLOUD.gist) body.public=false;
+  const url=CLOUD.gist?("https://api.github.com/gists/"+CLOUD.gist):"https://api.github.com/gists";
+  return fetch(url,{method:CLOUD.gist?"PATCH":"POST",headers:cloudHead(),body:JSON.stringify(body)})
+   .then(function(r){ return r.json(); }).then(function(d){
+     CLOUD.busy=false;
+     if(d&&d.id){ CLOUD.gist=d.id; CLOUD.ts=Date.now(); CLOUD.last="上传成功 "+fmtTs(Date.now()); CLOUD.err=""; cloudCfg();
+       if(!silent){ toast("☁️ 已同步到云（"+saveSummary(P)+"）"); if(typeof savePanelRefresh==="function") savePanelRefresh(); } }
+     else { CLOUD.err=(d&&d.message)||"上传失败"; cloudCfg(); if(!silent){ toast("云同步失败："+CLOUD.err); savePanelRefresh(); } }
+   }).catch(function(){ CLOUD.busy=false; CLOUD.err="网络不通"; cloudCfg(); if(!silent){ toast("云同步失败：网络不通"); savePanelRefresh(); } });
+}
+function cloudPull(silent){
+  if(!CLOUD.token||!CLOUD.gist) return Promise.resolve(false);
+  if(CLOUD.busy) return Promise.resolve(false);
+  CLOUD.busy=true; cloudCfg();
+  return fetch("https://api.github.com/gists/"+CLOUD.gist,{headers:cloudHead(),cache:"no-store"})
+   .then(function(r){ return r.json(); }).then(function(d){
+     CLOUD.busy=false;
+     const f=d&&d.files&&d.files[GF];
+     if(!f||!f.content){ CLOUD.err="云端没有存档"; cloudCfg(); if(!silent){toast("云端没有存档");savePanelRefresh();} return false; }
+     let pack=null; try{ pack=JSON.parse(f.content); }catch(e){}
+     const rem=pack&&pack.save; if(!profValid(rem)){ CLOUD.err="云端存档损坏"; cloudCfg(); return false; }
+     const lts=P._ts||0, rts=(pack.ts||0);
+     if(rts>lts+3000){
+       const merged=mergeProfile(P,rem);
+       merged._ts=Math.max(lts,rts);
+       try{ localStorage.setItem(PK,JSON.stringify(merged)); }catch(e){}
+       P=loadProfile(); saveP(); render();
+       CLOUD.last="已拉取云端 "+fmtTs(rts); CLOUD.err=""; cloudCfg();
+       if(!silent){ toast("☁️ 已同步云端进度："+saveSummary(P)); sfx("win"); }
+       return true;
+     }
+     CLOUD.last="云端已是最新"; CLOUD.err=""; cloudCfg();
+     if(!silent){ toast("云端没有更新的进度"); savePanelRefresh(); }
+     return false;
+   }).catch(function(){ CLOUD.busy=false; CLOUD.err="网络不通"; cloudCfg(); if(!silent){toast("拉取失败：网络不通");savePanelRefresh();} return false; });
+}
+function cloudBoot(){
+  if(!CLOUD.token||!CLOUD.gist||CLOUD.auto===false) return;
+  setTimeout(function(){ cloudPull(true).then(function(ok){ if(!ok) cloudPush(true); }); },2200);
+}
+function cloudSetToken(){
+  const el=document.getElementById("ctoken"); if(!el) return;
+  let v=(el.value||"").trim();
+  if(v.indexOf("…")>=0) v=CLOUD.token;
+  if(!v){ toast("请粘贴 GitHub Token"); return; }
+  if(v.length<20){ toast("Token 看起来不对，应是一串 40 位以上字符"); return; }
+  CLOUD.token=v; CLOUD.err=""; cloudCfg();
+  toast("已保存 Token，正在连接…");
+  cloudPush(false).then(function(){ cloudPull(false); });
+}
+function cloudToggleAuto(){
+  CLOUD.auto=!CLOUD.auto; cloudCfg(); savePanelRefresh();
+  toast(CLOUD.auto?"已开启自动同步":"已关闭自动同步");
+}
+function cloudClear(){
+  CLOUD={token:"",gist:"",auto:true,ts:0,last:"",err:"",busy:false}; cloudCfg(); savePanelRefresh();
+  toast("已断开云同步");
+}
+/* 云同步面板片段（供存档面板调用） */
+function cloudHTML(){
+  let h='';
+  h+='<div style="font-size:12px;color:#7ee0ff;margin-bottom:5px">③ 云同步（换设备也接得上）</div>';
+  h+='<div style="font-size:11px;color:#8b9cc5;line-height:1.65;margin-bottom:8px">用你 GitHub 账号的 Token 连一次，之后每次存档自动上传；在别的手机/电脑上填同一个 Token，进度会自动补回来（取两边更全的一份合并）。</div>';
+  h+='<div style="font-size:11px;color:#9fb6d8;margin-bottom:6px">状态：<b style="color:'+(CLOUD.err?"#ff9d9d":(CLOUD.token?"#7ee0ff":"#8b9cc5"))+'">'+cloudStatus()+'</b></div>';
+  h+='<input id="ctoken" type="password" placeholder="粘贴 GitHub Token（只需 gist 权限）" value="'+(CLOUD.token?CLOUD.token.slice(0,6)+"…"+CLOUD.token.slice(-4):"")+'" style="width:100%;background:#0d1528;color:#e9efff;border:1px solid #2b3a68;border-radius:10px;padding:9px;font-size:12px">';
+  h+='<div style="display:flex;gap:8px;margin-top:8px">';
+  h+='<button class="btn" style="flex:1;padding:10px;font-size:12.5px" onclick="cloudSetToken()">连接 / 上传</button>';
+  h+='<button class="btn ghost" style="flex:1;padding:10px;font-size:12.5px" onclick="cloudPull(false)">立即拉取</button>';
+  h+='</div>';
+  h+='<div style="display:flex;gap:8px;margin-top:8px">';
+  h+='<button class="btn ghost" style="flex:1;padding:9px;font-size:12px" onclick="cloudToggleAuto()">自动同步：'+(CLOUD.auto?"开":"关")+'</button>';
+  if(CLOUD.token) h+='<button class="btn ghost" style="flex:1;padding:9px;font-size:12px" onclick="cloudClear()">断开</button>';
+  h+='</div>';
+  return h;
+}
+function savePanelRefresh(){
+  const ov=document.getElementById("saveov"); if(!ov) return;
+  const box=document.getElementById("cloudbox"); if(box) box.innerHTML=cloudHTML();
 }
 /* ================= 主渲染 ================= */
 function render(){
@@ -5558,6 +5766,7 @@ function rematch(){
 window.addEventListener('load',function(){setTimeout(function(){const b=document.getElementById('bootloader');if(b){b.classList.add('blout');setTimeout(function(){b.remove();},600);}},400);});
 setTimeout(function(){const b=document.getElementById('bootloader');if(b){b.classList.add('blout');setTimeout(function(){b.remove();},600);}},3500);
 render();
+cloudBoot();
 </script>
 </body>
 </html>
